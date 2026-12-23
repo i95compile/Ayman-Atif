@@ -47,3 +47,32 @@
 .review-demo.is-live .rd-box.is-on{opacity:1}
 @media(max-width:900px){.rd-stage{grid-template-columns:1fr}.rd-scan{padding:20px;border-right:0;border-bottom:1px solid var(--line-dark)}.rd-paper{padding:20px 18px;font-size:12px}.rd-panel{padding:20px}.rd-foot{flex-direction:column-reverse;gap:10px}}
 @media(max-width:420px){.rd-fields li{grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr) 60px;gap:6px;font-size:13px}.rd-meta span,.rd-totals span{min-width:80px}}
+
+/* Work page project index with cursor preview */
+.work-index-section{padding:20px 0 40px}.work-index-title{margin:0 0 18px;color:var(--muted);font:700 12px Manrope,"Manrope Fallback",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.work-index{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.work-index li{border-bottom:1px solid var(--line)}
+.work-index a{display:grid;grid-template-columns:48px minmax(0,1fr) auto 28px;align-items:center;gap:20px;padding:26px 0;color:#fff;text-decoration:none;transition:opacity .35s}
+.wi-num{color:var(--muted);font:700 13px Manrope,"Manrope Fallback",sans-serif;font-variant-numeric:tabular-nums}
+.wi-main{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+.wi-name{font:800 clamp(30px,4.6vw,62px)/1 Manrope,"Manrope Fallback",sans-serif;letter-spacing:-.045em;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.wi-desc{color:#b8bdc4;font-size:15px;line-height:1.5}
+.wi-meta{color:var(--muted);font-size:13px;text-align:right;white-space:nowrap}
+.wi-arrow{color:var(--accent);font-size:20px;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.work-index a:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:6px}
+.work-index a:hover .wi-name,.work-index a:focus-visible .wi-name{transform:translateX(14px)}
+.work-index a:hover .wi-arrow,.work-index a:focus-visible .wi-arrow{transform:translate(3px,-3px)}
+@media(hover:hover) and (pointer:fine){.work-index:hover a:not(:hover){opacity:.32}}
+.work-preview{position:fixed;top:0;left:0;z-index:40;width:400px;aspect-ratio:1360/860;pointer-events:none;opacity:0;transform:translate3d(-999px,-999px,0);transition:opacity .25s}
+.work-preview.is-visible{opacity:1}
+.wp-item{position:absolute;inset:0;overflow:hidden;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:#161a1f;box-shadow:0 30px 70px rgba(0,0,0,.45);opacity:0;transform:scale(.92);transition:opacity .3s,transform .45s cubic-bezier(.22,1,.36,1)}
+.wp-item.is-active{opacity:1;transform:none}
+.wp-item img{display:block;width:100%;height:100%;object-fit:cover}
+.wp-diagram{display:flex;flex-direction:column;justify-content:space-between;padding:20px 22px;color:#fff}
+.wp-top{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font:600 12px ui-monospace,Consolas,monospace}.wp-top i{color:var(--accent);font-style:normal}
+.wp-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;counter-reset:wp}
+.wp-flow span{position:relative;padding:22px 8px 12px;border:1px solid rgba(255,255,255,.16);border-radius:10px;font:700 13px Manrope,"Manrope Fallback",sans-serif;text-align:center}
+.wp-flow span::before{counter-increment:wp;content:counter(wp,decimal-leading-zero);position:absolute;top:6px;left:8px;color:var(--muted);font-size:10px}
+.wp-diagram p{margin:0;color:#b8bdc4;font-size:13px;line-height:1.5}
+@media(max-width:800px){.work-index a{grid-template-columns:34px minmax(0,1fr) 20px;gap:12px;padding:20px 0}.wi-meta{display:none}.wi-desc{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.wi-name,.wi-arrow,.wp-item,.work-preview,.work-index a{transition:none}}
