@@ -123,11 +123,7 @@
 <main class="blog-article" id="main-content">
 <div class="post-layout">
 <article class="post">
-<nav aria-label="Breadcrumb" class="post-breadcrumb">
-<a href="/">Home</a><span aria-hidden="true">/</span>
-<a href="/blog/">Blog</a><span aria-hidden="true">/</span>
-<span>I Rebuilt a CRM Three Times. Here's What I Learned.</span>
-</nav>
+<nav aria-label="Breadcrumb" class="post-breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li><span aria-current="page">I Rebuilt a CRM Three Times. Here's What I Learned.</span></li></ol></nav>
 <header class="post-header">
 <p class="post-kicker">Building Software · Case study</p>
 <h1 class="post-title">I Rebuilt a CRM Three Times. Here's What I Learned.</h1>
@@ -145,9 +141,6 @@
 <h2>I designed it for myself</h2>
 <p>The first design came from a developer's assumptions, mine, rather than from how the people using the CRM actually behaved. I was thinking about what the system needed, not about what the people using it were trying to get done.</p>
 <p>The people using it were not technical. Form validation was not strong enough, and some interactions were confusing for them. When a screen needs explaining, the screen is the bug.</p>
-<figure class="video-slot" data-video-slot data-youtube-id="5cr-AmRVV-Q">
-<iframe src="https://www.youtube-nocookie.com/embed/5cr-AmRVV-Q" title="CRM project video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</figure>
 <h2>The migration was the harder problem</h2>
 <p>The agency's existing contacts and deals lived in Microsoft Access, and they had to come across. The obvious approach is to import the contacts and import the deals. That is not enough, for a reason that is easy to miss until you hit it.</p>
 <p>The new system generated its own IDs, so the legacy IDs were not simply carried over. Contacts and deals were related, and those relationships had to survive the move. Without a reliable mapping between each legacy record and the new ID it received, there is no dependable way to keep a deal connected to the right contact. Importing records independently can leave you with valid-looking records and the relationships between them lost.</p>
@@ -171,7 +164,7 @@
 </ul>
 <p>I do not have metrics to share and I am not going to invent any. I also would not call the result perfect. It is an account of how the way I approached the work changed.</p>
 <div class="post-note">
-<p>I wrote up the migration approach as a case study: <a href="/work/crm-data-migration/">CRM rebuild: making legacy data migration reliable</a>. For a different project where the first architecture had to change, see <a href="/blog/how-i-rebuilt-an-excel-like-web-app-after-the-first-architecture-failed/">how I rebuilt an Excel-like web app</a>.</p>
+<p>I wrote up the migration approach as a case study: <a href="/work/crm-data-migration/">CRM rebuild: making legacy data migration reliable</a>. If you are planning a move of your own, start with <a href="/blog/migrate-microsoft-access-database-to-web-app/">how to migrate a Microsoft Access database to a web app</a>. For a different project where the first architecture had to change, see <a href="/blog/how-i-rebuilt-an-excel-like-web-app-after-the-first-architecture-failed/">how I rebuilt an Excel-like web app</a>.</p>
 </div>
 </div>
 <aside class="author-box"><strong>About the author</strong><br/>Ayman Atif is a .NET and Python software engineer based in Kenitra, Morocco, programming since 2014 and developing software professionally since 2016. <a href="/about/">Learn about Ayman</a> or explore <a href="/services/business-software-development/">business software development</a> and <a href="/services/legacy-software-modernization/">legacy software modernization</a>.<p>For project work, see <a href="/hire-dotnet-developer/">working with me as a freelance .NET developer</a> or <a href="/contact/">contact me about your application</a>.</p></aside>

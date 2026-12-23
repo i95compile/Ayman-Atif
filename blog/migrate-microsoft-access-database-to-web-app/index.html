@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Migrate a Microsoft Access Database to a Web App | Ayman Atif</title>
+<meta content="A practical guide to moving a Microsoft Access database to a web app: keeping related records linked, matching messy data, and the checks to make before anyone writes code." name="description"/>
+<meta content="Ayman Atif" name="author"/>
+<meta content="index, follow, max-image-preview:large, max-snippet:-1" name="robots"/>
+<meta content="dark light" name="color-scheme"/>
+<meta content="#0b0d10" name="theme-color"/>
+<link href="https://ayman-atif.vercel.app/blog/migrate-microsoft-access-database-to-web-app/" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="en_US" property="og:locale"/>
+<meta content="Ayman Atif Portfolio" property="og:site_name"/>
+<meta content="https://ayman-atif.vercel.app/blog/migrate-microsoft-access-database-to-web-app/" property="og:url"/>
+<meta content="How to Migrate a Microsoft Access Database to a Web App Without Losing Your Data" property="og:title"/>
+<meta content="The import is the easy part. Keeping every record linked to the right one is the job. What I learned moving an agency CRM out of Microsoft Access." property="og:description"/>
+<meta content="https://ayman-atif.vercel.app/assets/img/ayman-atif.jpg" property="og:image"/>
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="896"><meta property="og:image:height" content="1195">
+<meta content="2026-10-19" property="article:published_time"/>
+<meta content="2026-12-23" property="article:modified_time"/>
+<meta content="Ayman Atif" property="article:author"/>
+<meta content="Building Software" property="article:section"/>
+<meta content="Microsoft Access" property="article:tag"/>
+<meta content="Data migration" property="article:tag"/>
+<meta content="Legacy software" property="article:tag"/>
+<meta content="CRM" property="article:tag"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="How to Migrate a Microsoft Access Database to a Web App Without Losing Your Data" name="twitter:title"/>
+<meta content="The import is the easy part. Keeping every record linked to the right one is the job. What I learned moving an agency CRM out of Microsoft Access." name="twitter:description"/>
+<meta content="https://ayman-atif.vercel.app/assets/img/ayman-atif.jpg" name="twitter:image"/>
+<meta name="twitter:image:alt" content="Ayman Atif, software developer">
+<link href="../../assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link as="font" crossorigin="" href="/assets/fonts/newsreader-latin-var-core.woff2" rel="preload" type="font/woff2"/>
+<link href="../../assets/css/styles.css" rel="stylesheet"/>
+<link href="../../assets/css/blog.css" rel="stylesheet"/>
+<link rel="stylesheet" href="../../assets/css/seo-pages.css">
+<link rel="alternate" type="application/rss+xml" title="Ayman Atif blog" href="https://ayman-atif.vercel.app/feed.xml">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://ayman-atif.vercel.app/blog/migrate-microsoft-access-database-to-web-app/#article",
+  "headline": "How to Migrate a Microsoft Access Database to a Web App Without Losing Your Data",
+  "description": "A practical guide to moving a Microsoft Access database to a web app: keeping related records linked, matching messy data, and the checks to make before anyone writes code.",
+  "image": "https://ayman-atif.vercel.app/assets/img/ayman-atif-software-engineer.webp",
+  "datePublished": "2026-10-19",
+  "dateModified": "2026-12-23",
+  "inLanguage": "en",
+  "url": "https://ayman-atif.vercel.app/blog/migrate-microsoft-access-database-to-web-app/",
+  "wordCount": 1157,
+  "author": {
+    "@type": "Person",
+    "@id": "https://ayman-atif.vercel.app/#ayman-atif",
+    "name": "Ayman Atif",
+    "url": "https://ayman-atif.vercel.app/",
+    "jobTitle": "Freelance Software Engineer",
+    "sameAs": [
+      "https://www.linkedin.com/in/a95yman/",
+      "https://github.com/i95compile",
+      "https://medium.com/@a95yman"
+    ]
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Ayman Atif",
+    "url": "https://ayman-atif.vercel.app/",
+    "@id": "https://ayman-atif.vercel.app/#ayman-atif"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://ayman-atif.vercel.app/blog/migrate-microsoft-access-database-to-web-app/"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "@id": "https://ayman-atif.vercel.app/blog/#blog"
+  },
+  "keywords": [
+    "migrate Microsoft Access to web app",
+    "Access database migration",
+    "Access to SQL Server",
+    "legacy data migration",
+    "record matching"
+  ],
+  "articleSection": "Building Software"
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://ayman-atif.vercel.app/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://ayman-atif.vercel.app/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Access database to web app",
+      "item": "https://ayman-atif.vercel.app/blog/migrate-microsoft-access-database-to-web-app/"
+    }
+  ]
+}</script>
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="/blog/migrate-microsoft-access-database-to-web-app/#main-content">Skip to main content</a>
+<div aria-hidden="true" class="noise"></div>
+<div aria-hidden="true" class="cursor-glow"></div>
+<header class="site-header"><a aria-label="Ayman Atif, home" class="brand" href="/"><span aria-hidden="true" class="brand-mark">AA</span><span class="brand-copy">Ayman Atif</span></a><nav aria-label="Primary navigation" class="nav"><a href="/">Home</a><a href="/services/">Services</a><a href="/work/">Work</a><a href="/about/">About</a><a aria-current="page" href="/blog/">Blog</a><a class="nav-cta" href="/contact/">Contact</a></nav><button aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu" class="menu-toggle" type="button"><span></span><span></span></button></header>
+<nav aria-hidden="true" aria-label="Mobile navigation" class="mobile-menu" id="mobile-menu"><a href="/">Home</a><a href="/services/">Services</a><a href="/work/">Work</a><a href="/about/">About</a><a aria-current="page" href="/blog/">Blog</a><a href="/contact/">Contact</a></nav>
+<main class="blog-article" id="main-content">
+<div class="post-layout">
+<article class="post">
+<nav aria-label="Breadcrumb" class="post-breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li><span aria-current="page">Access database to web app</span></li></ol></nav>
+<header class="post-header">
+<p class="post-kicker">Legacy data · Guide</p>
+<h1 class="post-title">How to Migrate a Microsoft Access Database to a Web App Without Losing Your Data</h1>
+<p class="post-meta">
+<span>Ayman Atif</span>
+<span aria-hidden="true" class="dot"></span>
+<time datetime="2026-10-19">19 October 2026</time>
+<span aria-hidden="true" class="dot"></span>
+<span>6 min read</span>
+</p>
+</header>
+<p class="post-lede">The import is the easy part. The real job is making sure every record is still attached to the right one after the move.</p>
+<div class="post-body">
+<p>I rebuilt a CRM for an agency three times. The code wasn't falling over. I kept learning what the job actually was.</p>
+<p>The agency hired me as a freelancer. Their contacts and deals lived in a Microsoft Access database, and they wanted all of it in a new CRM they could reach from anywhere. On paper that is a few exports and a few imports. In practice, the hard part had nothing to do with screens or features. It was making sure every deal still belonged to the right person once it arrived.</p>
+<p>If your business runs on an Access database and you are thinking about moving it to a web app, this is what I would want you to know first, whether you do the work yourself or hire someone.</p>
+<h2>How businesses end up here</h2>
+<p>Most Access databases start small. Someone builds a few tables and forms, it works, and the business grows around it. Ten years later it holds the contacts, the deals, the history and a lot of knowledge nobody wrote down anywhere else.</p>
+<p>Then something forces the question. People need to work from home. The one person who understood the database leaves. The file gets slow or corrupts once too often. Microsoft retired Access web apps in 2018, so "put the Access file online" is not really an option. For this agency the reason was simple: they wanted the data hosted in the cloud instead of in a file on one machine.</p>
+<p>None of this means Access was a mistake. It carried the business this far. The trouble starts when you try to leave.</p>
+<h2>Your options, roughly from smallest to largest</h2>
+<ul>
+<li><strong>Keep the Access forms, move the tables.</strong> Access can link to tables in SQL Server or Azure SQL. People keep the screens they know while the data moves to a proper database server. It is a sensible first step, but everyone still needs Access installed and a connection to that server.</li>
+<li><strong>An off-the-shelf product.</strong> If what you built is really a CRM, an inventory list or a booking system, an existing product may fit. You still have to migrate the data, and everything below still applies.</li>
+<li><strong>A custom web app.</strong> Right when the database encodes how your business actually works and no product matches it. This is what the agency chose.</li>
+</ul>
+<p>Whichever you pick, the data has to move, and that is where projects go wrong.</p>
+<h2>The part everyone underestimates: relationships</h2>
+<p>In Access, every contact has an ID, and every deal points at a contact through that ID. Say a deal belongs to contact 1042. That number is the only thing that says whose deal it is.</p>
+<p>A new system usually generates its own IDs. Contact 1042 in Access might become contact 87 in the new CRM. That is normal. But if you import the contacts, then import the deals separately, the deals still say 1042. In the new system, 1042 is somebody else or nobody at all.</p>
+<p>The dangerous part is that nothing looks broken. You get valid-looking contacts and valid-looking deals, and the links between them are gone or quietly wrong.</p>
+<p>So the most important piece of the migration was a mapping table: for every record in Access, which new ID did it become? With that in place, every deal can be rewritten to point at the right contact. It is dull bookkeeping, and it is most of the job.</p>
+<h2>Your data is messier than you think</h2>
+<p>The mapping would be easy if every contact were cleanly identifiable. They weren't. The agency's data had duplicate names, contacts with no email, phone numbers written five different ways and dates in mixed formats. No single field could tell me two records were the same person.</p>
+<p>I used two rules to find possible matches:</p>
+<ul>
+<li>name plus email</li>
+<li>name plus phone, when there was no email</li>
+</ul>
+<p>The key word is <em>possible</em>. Two people can share a name. A phone number can belong to an office rather than a person. A match under those rules is only a candidate.</p>
+<p>That distinction matters. Merge candidates automatically and you risk attaching a deal to the wrong contact. A wrong link is much harder to spot later than a duplicate you can see.</p>
+<h2>Let the person who knows the data decide</h2>
+<p>Where the rules couldn't settle a match, the import stopped and showed the records to the person responsible for the data, so they could decide before anything was committed.</p>
+<p>Code can narrow things down. It can't know that "J. Smith" with no email is the John Smith your team spoke to last spring. The person who works with those contacts every day usually can.</p>
+<p>This costs time. Someone on your side will spend an afternoon, maybe more, going through the records the rules couldn't settle. Budget for it. That's normal, and it means the process is doing its job.</p>
+<h2>Build the new system for the people who will use it</h2>
+<p>My first version of the CRM was designed around my assumptions as a developer. The people using it were not technical. Validation was too weak, so bad input got through, and some screens confused people. When a screen needs explaining, the screen is the problem.</p>
+<p>Validation matters even more after a migration. You have just spent real effort getting clean, connected data into the new system. Weak forms let the mess straight back in.</p>
+<h2>A checklist before anyone writes code</h2>
+<ol>
+<li><strong>Look at a real copy of the data early.</strong> Not a description of it. Duplicates, blanks and odd formats show up within an hour of looking.</li>
+<li><strong>Decide how record identity will work.</strong> How will each old record be linked to its new ID? If nobody can answer, the migration is not ready to start.</li>
+<li><strong>Ask how related records stay connected.</strong> If the plan is "export the tables and import them", ask what happens to the links between contacts, deals, invoices or whatever your data holds.</li>
+<li><strong>Ask what happens to records the rules can't match.</strong> The answer should not be "we merge them automatically".</li>
+<li><strong>Plan a trial run.</strong> Migrate a copy, count the records on both sides, and spot-check a sample of relationships by hand.</li>
+<li><strong>Book time for someone on your side to review.</strong> Bring the person who knows the data in from the first trial run.</li>
+<li><strong>Test the new system with its daily users.</strong> If they need you to explain a screen, fix the screen.</li>
+</ol>
+<p>I don't have metrics from this project and I'm not going to make any up. I'm sure the old data held problems I never saw. But these are the questions I now start every migration with.</p>
+<div class="post-note"><p>The full write-up of the matching approach is in the case study <a href="/work/crm-data-migration/">CRM rebuild: making legacy data migration reliable</a>. If you have an Access database holding your business together, see <a href="/services/legacy-software-modernization/">legacy software modernization</a> or <a href="/contact/">send me a short description of what is in it</a>. I'll tell you how I would approach the move.</p></div>
+<div class="related-links"><a href="/work/crm-data-migration/">CRM data migration case study</a><a href="/blog/rebuilding-a-crm-three-times/">I rebuilt a CRM three times</a><a href="/services/legacy-software-modernization/">Legacy software modernization</a></div>
+</div>
+<aside class="author-box"><strong>About the author</strong><br/>Ayman Atif is a freelance .NET and Python software engineer based in Kenitra, Morocco, developing software professionally since 2016. <a href="/about/">Learn about Ayman</a> or see <a href="/work/">selected work</a>.<p>For project work, see <a href="/services/">services</a> or <a href="/contact/">contact me about your application</a>.</p></aside>
+<footer class="post-end">
+<p>Written by Ayman Atif, a freelance .NET and Python software engineer working remotely with clients worldwide.</p>
+<a class="button button-primary" href="/contact/">Start a conversation <span aria-hidden="true">↗</span></a>
+</footer>
+</article>
+<aside aria-label="About the author" class="author-sidebar">
+<img alt="Ayman Atif" decoding="async" height="88" loading="lazy" src="/assets/img/ayman-atif-avatar-176.webp" width="88"/>
+<p class="author-label">Written by</p>
+<h2>Ayman Atif</h2>
+<p>I’m a software engineer working with .NET, Python and business software, building web applications, APIs and automation for real operations.</p>
+<p>I write to share practical engineering lessons and what I have learned from development work in production.</p>
+<p class="author-links"><a href="/about/">About me</a><a href="/contact/">Get in touch</a></p>
+</aside>
+</div>
+</main>
+<footer class="site-footer"><div class="container site-footer-inner"><div class="site-footer-brand"><strong>Ayman Atif</strong><p>.NET and Python software developer building business applications, APIs and automation.</p></div><nav aria-label="Footer navigation" class="site-footer-nav"><a href="/services/">Services</a><a href="/work/">Work</a><a href="/experience/">Experience</a><a href="/skills/">Skills</a><a href="/about/">About</a><a href="/certifications/">Certifications</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a><a href="/hire-dotnet-developer/">Hire a .NET developer</a><a href="https://www.linkedin.com/in/a95yman/" rel="me noreferrer" target="_blank">LinkedIn</a></nav><div class="site-footer-bottom"><span>Kenitra, Morocco · Working remotely</span><span>© <span class="current-year">2026</span> Ayman Atif</span></div></div></footer>
+<script defer="" src="../../assets/js/script.js"></script>
+</body>
+</html>

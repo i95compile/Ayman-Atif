@@ -204,6 +204,41 @@
       "source": "/blog/async-await-request-stalls-thread-pool-blocking/index.html",
       "destination": "/blog/async-await-request-stalls-thread-pool-blocking/",
       "permanent": true
+    },
+    {
+      "source": "/blog/testing-ai-generated-code/index.html",
+      "destination": "/blog/testing-ai-generated-code/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/vibe-coded-prototype-to-production/index.html",
+      "destination": "/blog/vibe-coded-prototype-to-production/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/build-business-app-with-ai-without-developer/index.html",
+      "destination": "/blog/build-business-app-with-ai-without-developer/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/migrate-microsoft-access-database-to-web-app/index.html",
+      "destination": "/blog/migrate-microsoft-access-database-to-web-app/",
+      "permanent": true
+    },
+    {
+      "source": "/work/comptara-invoice-vat-software/index.html",
+      "destination": "/work/comptara-invoice-vat-software/",
+      "permanent": true
+    },
+    {
+      "source": "/services/wpf-desktop-application-development/index.html",
+      "destination": "/services/wpf-desktop-application-development/",
+      "permanent": true
+    },
+    {
+      "source": "/services/ai-app-to-production/index.html",
+      "destination": "/services/ai-app-to-production/",
+      "permanent": true
     }
   ]
 }

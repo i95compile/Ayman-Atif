@@ -1,0 +1,40 @@
+# Ayman Atif
+
+> Freelance .NET and Python software developer based in Kenitra, Morocco, working remotely with clients worldwide. Builds business web applications, Windows desktop software (WPF), APIs, document and invoice processing, workflow automation and data migrations, and reviews AI-built apps before launch. Developing software professionally since 2016.
+
+Contact: https://ayman-atif.vercel.app/contact/
+LinkedIn: https://www.linkedin.com/in/a95yman/
+GitHub: https://github.com/i95compile
+
+## Services
+
+- [Custom business software development](https://ayman-atif.vercel.app/services/business-software-development/): web and desktop systems for operations, CRM, finance and internal workflows
+- [WPF desktop application development](https://ayman-atif.vercel.app/services/wpf-desktop-application-development/): Windows apps in C# and .NET for local documents, offline work and sensitive data
+- [AI-built app to production](https://ayman-atif.vercel.app/services/ai-app-to-production/): review and hardening of apps built with Claude Code, Cursor or ChatGPT
+- [Workflow automation](https://ayman-atif.vercel.app/services/workflow-automation/): invoices, Excel, documents and data handoffs
+- [Legacy software and Access database modernization](https://ayman-atif.vercel.app/services/legacy-software-modernization/)
+- [.NET development](https://ayman-atif.vercel.app/services/dotnet-development/), [ASP.NET Core APIs](https://ayman-atif.vercel.app/services/aspnet-core-api-development/), [Python development](https://ayman-atif.vercel.app/services/python-development/)
+- [Hire a freelance .NET developer](https://ayman-atif.vercel.app/hire-dotnet-developer/)
+
+## Case studies
+
+- [Comptara: invoice OCR and VAT software for an accounting firm](https://ayman-atif.vercel.app/work/comptara-invoice-vat-software/): WPF on .NET 10, local OCR, confidence levels, encrypted storage, French, English and Arabic
+- [Business valuation and deal platform](https://ayman-atif.vercel.app/work/business-software-platform/): Python and Flask, built from scratch and maintained for about two years
+- [CRM rebuild and Microsoft Access migration](https://ayman-atif.vercel.app/work/crm-data-migration/)
+- [InvoiceFlow: PDF invoices to Excel](https://ayman-atif.vercel.app/work/invoiceflow/) (open source, Python)
+- [UK Company Data Tool](https://ayman-atif.vercel.app/work/uk-company-data-tool/) (Python, Companies House data)
+
+## Writing
+
+- [How to migrate a Microsoft Access database to a web app](https://ayman-atif.vercel.app/blog/migrate-microsoft-access-database-to-web-app/)
+- [Your vibe-coded prototype works. What it needs before real users arrive](https://ayman-atif.vercel.app/blog/vibe-coded-prototype-to-production/)
+- [How to test AI-generated code](https://ayman-atif.vercel.app/blog/testing-ai-generated-code/)
+- [Can you build a business app with AI and no developer?](https://ayman-atif.vercel.app/blog/build-business-app-with-ai-without-developer/)
+- [All articles](https://ayman-atif.vercel.app/blog/)
+
+## About
+
+- [About Ayman](https://ayman-atif.vercel.app/about/)
+- [Experience](https://ayman-atif.vercel.app/experience/)
+- [Skills](https://ayman-atif.vercel.app/skills/)
+- [Certifications](https://ayman-atif.vercel.app/certifications/)

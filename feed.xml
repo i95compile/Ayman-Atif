@@ -3,9 +3,37 @@
   <channel>
     <title>Ayman Atif | Software Engineering Blog</title>
     <link>https://ayman-atif.vercel.app/blog/</link>
-    <description>Practical software engineering lessons from real projects in .NET, backend architecture, databases, performance and automation.</description>
+    <description>Practical software engineering lessons from real projects: .NET, building with AI coding agents, legacy data migration, architecture and automation.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 17 Oct 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>How to Test AI-Generated Code, Including the Test Your AI Rewrote</title>
+      <link>https://ayman-atif.vercel.app/blog/testing-ai-generated-code/</link>
+      <guid isPermaLink="true">https://ayman-atif.vercel.app/blog/testing-ai-generated-code/</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+      <description>AI agents write code fast and sometimes change a failing test instead of the bug. How I test AI-generated code with Playwright and xUnit, and what to check in every diff.</description>
+    </item>
+    <item>
+      <title>Your Vibe-Coded Prototype Works. Here's What It Needs Before Real Users Arrive.</title>
+      <link>https://ayman-atif.vercel.app/blog/vibe-coded-prototype-to-production/</link>
+      <guid isPermaLink="true">https://ayman-atif.vercel.app/blog/vibe-coded-prototype-to-production/</guid>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
+      <description>An AI agent built your prototype in an afternoon. The checks it needs before customers sign up and pay, and the six-step loop I use to build with Claude Code safely.</description>
+    </item>
+    <item>
+      <title>Can You Build a Business App With AI and No Developer?</title>
+      <link>https://ayman-atif.vercel.app/blog/build-business-app-with-ai-without-developer/</link>
+      <guid isPermaLink="true">https://ayman-atif.vercel.app/blog/build-business-app-with-ai-without-developer/</guid>
+      <pubDate>Sat, 14 Nov 2026 00:00:00 GMT</pubDate>
+      <description>AI tools can write most of a working app for the price of a subscription. What they do well, where business apps get risky, and when it is worth paying a developer to review.</description>
+    </item>
+    <item>
+      <title>How to Migrate a Microsoft Access Database to a Web App Without Losing Your Data</title>
+      <link>https://ayman-atif.vercel.app/blog/migrate-microsoft-access-database-to-web-app/</link>
+      <guid isPermaLink="true">https://ayman-atif.vercel.app/blog/migrate-microsoft-access-database-to-web-app/</guid>
+      <pubDate>Mon, 19 Oct 2026 00:00:00 GMT</pubDate>
+      <description>A practical guide to moving a Microsoft Access database to a web app: keeping related records linked, matching messy data, and the checks to make before anyone writes code.</description>
+    </item>
     <item>
       <title>I Rebuilt a CRM Three Times. Here's What I Learned.</title>
       <link>https://ayman-atif.vercel.app/blog/rebuilding-a-crm-three-times/</link>
@@ -40,6 +68,34 @@
       <guid isPermaLink="true">https://ayman-atif.vercel.app/blog/ef-core-tracking-n-plus-1-interview-questions/</guid>
       <pubDate>Sun, 06 Sep 2026 00:00:00 GMT</pubDate>
       <description>Practical EF Core guidance covering tracking, N+1 queries and IQueryable pitfalls.</description>
+    </item>
+    <item>
+      <title>The One Interview Trick That Got Me Hired as a Senior .NET Developer</title>
+      <link>https://ayman-atif.vercel.app/blog/interview-trick-senior-net-developer/</link>
+      <guid isPermaLink="true">https://ayman-atif.vercel.app/blog/interview-trick-senior-net-developer/</guid>
+      <pubDate>Sun, 06 Sep 2026 00:00:00 GMT</pubDate>
+      <description>Interviewers rarely test whether you know a definition. They test whether you have lived with its consequences in production. The trade-off answer format that took me from getting passed over to getting the senior .NET offer.</description>
+    </item>
+    <item>
+      <title>Why You Keep Failing Senior Developer Interviews (Even With the Experience)</title>
+      <link>https://ayman-atif.vercel.app/blog/why-you-keep-failing-senior-developer-interviews/</link>
+      <guid isPermaLink="true">https://ayman-atif.vercel.app/blog/why-you-keep-failing-senior-developer-interviews/</guid>
+      <pubDate>Sun, 06 Sep 2026 00:00:00 GMT</pubDate>
+      <description>You have the experience. You know the stack. You still keep getting passed over after the technical round. Here are the specific reasons strong engineers give weak interview signal, and how to fix each one.</description>
+    </item>
+    <item>
+      <title>ASP.NET Core Interviews: Middleware Order and DI Service Lifetimes</title>
+      <link>https://ayman-atif.vercel.app/blog/aspnet-core-middleware-order-di-lifetimes/</link>
+      <guid isPermaLink="true">https://ayman-atif.vercel.app/blog/aspnet-core-middleware-order-di-lifetimes/</guid>
+      <pubDate>Sun, 06 Sep 2026 00:00:00 GMT</pubDate>
+      <description>Middleware pipeline order and DI service lifetimes, including captive dependencies, explained as .NET interview answers grounded in production bugs.</description>
+    </item>
+    <item>
+      <title>Caching, Garbage Collection, and System Design: Three .NET Interview Answers</title>
+      <link>https://ayman-atif.vercel.app/blog/caching-garbage-collection-system-design-interview-answers/</link>
+      <guid isPermaLink="true">https://ayman-atif.vercel.app/blog/caching-garbage-collection-system-design-interview-answers/</guid>
+      <pubDate>Sun, 06 Sep 2026 00:00:00 GMT</pubDate>
+      <description>Three .NET interview answers: caching and invalidation, garbage collection generations, and a system-design walkthrough, framed around trade-offs.</description>
     </item>
   </channel>
 </rss>
