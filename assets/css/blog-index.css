@@ -275,3 +275,11 @@ body:has(.blog-index) { background: var(--paper); }
 /* Filters need JS; hide them (and keep the full list) without it. */
 .blog-index .filter-bar { display: none; }
 .blog-index.is-enhanced .filter-bar { display: flex; }
+
+/* Career and interview-prep articles: a separate section after the main list. */
+.career-posts { margin-top: 88px; }
+.career-posts[hidden] { display: none; }
+.career-heading { margin: 0; font: 500 clamp(30px, 4vw, 44px)/1.05 var(--serif); letter-spacing: -.02em; }
+.career-note { margin: 10px 0 0; color: var(--ink-soft); }
+.career-posts .post-grid { margin-top: 28px; }
+.post-grid[hidden] { display: none; }

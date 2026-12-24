@@ -8,7 +8,10 @@
 
   const chips = [...root.querySelectorAll('.filter-chip')];
   const featured = root.querySelector('[data-featured]');
-  const items = [...root.querySelectorAll('.post-grid > li')];
+  // Career articles sit in their own section after the main list and are never paginated.
+  const career = root.querySelector('[data-career]');
+  const careerCount = career ? career.querySelectorAll('li').length : 0;
+  const items = [...root.querySelectorAll('.post-grid:not([data-career-list]) > li')];
   const pagination = root.querySelector('.pagination');
   const status = root.querySelector('.filter-status');
   const empty = root.querySelector('.empty-state');
@@ -30,13 +33,16 @@
     page = Math.min(Math.max(page, 1), pages);
 
     if (featured) featured.hidden = !showFeatured;
+    const showCareer = Boolean(career) && (category === 'all' || category === 'career');
+    if (career) career.hidden = !showCareer;
     const start = (page - 1) * PAGE_SIZE;
     const shown = new Set(visible.slice(start, start + PAGE_SIZE));
     items.forEach((li) => { li.hidden = !shown.has(li); });
+    if (items[0]) items[0].parentElement.hidden = visible.length === 0;
 
     chips.forEach((chip) => chip.setAttribute('aria-pressed', String(chip.dataset.filter === category)));
 
-    const total = visible.length + (showFeatured ? 1 : 0);
+    const total = visible.length + (showFeatured ? 1 : 0) + (showCareer ? careerCount : 0);
     empty.hidden = total > 0;
     status.textContent = total + (total === 1 ? ' article' : ' articles');
 

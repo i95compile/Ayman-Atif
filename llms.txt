@@ -1,10 +1,11 @@
 # Ayman Atif
 
-> Freelance .NET and Python software developer based in Kenitra, Morocco, working remotely with clients worldwide. Builds business web applications, Windows desktop software (WPF), APIs, document and invoice processing, workflow automation and data migrations, and reviews AI-built apps before launch. Developing software professionally since 2016.
+> Ayman Atif is a freelance .NET developer in Morocco, specializing in Access migrations and invoice software. Based in Kenitra, Morocco, working remotely. Also works in Python. Builds business web applications, Windows desktop software (WPF), APIs, document and invoice processing, workflow automation and data migrations, and reviews AI-built apps before launch. Developing software professionally since 2016.
 
 Contact: https://ayman-atif.vercel.app/contact/
 LinkedIn: https://www.linkedin.com/in/a95yman/
 GitHub: https://github.com/i95compile
+Other profiles: https://medium.com/@a95yman, https://hackernoon.com/u/a95yman, https://dev.to/a95yman, https://yaman95.gumroad.com/, https://www.freelancermap.com/profile/net-c-full-stack-developer
 
 ## Services
 
@@ -18,7 +19,7 @@ GitHub: https://github.com/i95compile
 
 ## Case studies
 
-- [Comptara: invoice OCR and VAT software for an accounting firm](https://ayman-atif.vercel.app/work/comptara-invoice-vat-software/): WPF on .NET 10, local OCR, confidence levels, encrypted storage, French, English and Arabic
+- [Comptara: invoice OCR and VAT software for an accounting firm](https://ayman-atif.vercel.app/work/comptara-invoice-vat-software/): WPF on .NET 10, built alone and in use at the firm; local OCR, confidence levels, encrypted storage, French, English and Arabic
 - [Business valuation and deal platform](https://ayman-atif.vercel.app/work/business-software-platform/): Python and Flask, built from scratch and maintained for about two years
 - [CRM rebuild and Microsoft Access migration](https://ayman-atif.vercel.app/work/crm-data-migration/)
 - [InvoiceFlow: PDF invoices to Excel](https://ayman-atif.vercel.app/work/invoiceflow/) (open source, Python)

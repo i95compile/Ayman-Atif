@@ -20,6 +20,8 @@ function setMenu(open) {
   mobileMenu.setAttribute('aria-hidden', String(!open));
   mobileMenu.classList.toggle('is-open', open);
   document.body.classList.toggle('menu-open', open);
+  // Keep keyboard and screen-reader focus inside the open menu and the header.
+  document.querySelectorAll('main, .site-footer').forEach((region) => { region.inert = open; });
 }
 
 menuToggle?.addEventListener('click', () => {
