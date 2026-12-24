@@ -474,7 +474,7 @@ body:has(.blog-article) .cursor-glow { display: none; }
 .blog-article .post-body blockquote p + p { margin-top: .8em; }
 .blog-article .post-body blockquote code { background: var(--paper-tint); }
 
-/* Tables (none today; ready for future posts) */
+/* Tables */
 .blog-article .post-body table {
   display: block;
   width: 100%;
@@ -726,3 +726,10 @@ body:has(.blog-article) .cursor-glow { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .blog-article a, .blog-article .button { transition: none; }
 }
+
+/* Tables inside a scrolling wrapper: the wrapper scrolls, so the table keeps a readable minimum width. */
+.blog-article .table-wrap { margin: 1.6em 0; overflow-x: auto; }
+.blog-article .table-wrap:focus-visible { outline: 3px solid var(--green-deep); outline-offset: 3px; }
+.blog-article .post-body .table-wrap table { display: table; min-width: 560px; margin: 0; }
+.blog-article .post-body caption { padding: 0 0 10px; color: var(--ink-soft); font-size: 13px; text-align: left; }
+.blog-article .post-body tbody th { border-bottom: 1px solid var(--rule); font-weight: 600; }

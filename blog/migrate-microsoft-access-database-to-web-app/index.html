@@ -19,7 +19,7 @@
 <meta content="https://ayman-atif.vercel.app/assets/img/ayman-atif.jpg" property="og:image"/>
 <meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="896"><meta property="og:image:height" content="1195">
 <meta content="2026-10-19" property="article:published_time"/>
-<meta content="2026-12-23" property="article:modified_time"/>
+<meta content="2026-12-24" property="article:modified_time"/>
 <meta content="Ayman Atif" property="article:author"/>
 <meta content="Building Software" property="article:section"/>
 <meta content="Microsoft Access" property="article:tag"/>
@@ -45,10 +45,10 @@
   "description": "How to move a Microsoft Access database to a web app: keeping related records linked, matching messy data, and the checks to make before anyone writes code.",
   "image": "https://ayman-atif.vercel.app/assets/img/ayman-atif-software-engineer.webp",
   "datePublished": "2026-10-19",
-  "dateModified": "2026-12-23",
+  "dateModified": "2026-12-24",
   "inLanguage": "en",
   "url": "https://ayman-atif.vercel.app/blog/migrate-microsoft-access-database-to-web-app/",
-  "wordCount": 1157,
+  "wordCount": 3655,
   "author": {
     "@type": "Person",
     "@id": "https://ayman-atif.vercel.app/#ayman-atif",
@@ -127,47 +127,281 @@
 <span aria-hidden="true" class="dot"></span>
 <time datetime="2026-10-19">19 October 2026</time>
 <span aria-hidden="true" class="dot"></span>
-<span>6 min read</span>
+<span>Updated <time datetime="2026-12-24">24 December 2026</time></span>
+<span aria-hidden="true" class="dot"></span>
+<span>16 min read</span>
 </p>
 </header>
 <p class="post-lede">The import is the easy part. The real job is making sure every record is still attached to the right one after the move.</p>
 <div class="post-body">
+<div class="case-summary">
+<span>THE SHORT ANSWER</span>
+<p>Migrate when Access is holding the business back: people need it from more than one place, the file is slow or keeps corrupting, or only one person understands it. If it works for a few people in one office, keeping it is a fair choice.</p>
+<ul>
+<li><strong>Data is the problem, forms are fine:</strong> move the tables to SQL Server and keep the Access screens.</li>
+<li><strong>Already on Microsoft 365:</strong> Power Apps with Dataverse is a low-code route.</li>
+<li><strong>The workflow has outgrown the forms:</strong> a custom web app. The hard part is the same either way: keeping related records linked when the IDs change.</li>
+</ul>
+</div>
 <p>I rebuilt a CRM for an agency three times. The code wasn't falling over. I kept learning what the job actually was.</p>
 <p>The agency hired me as a freelancer. Their contacts and deals lived in a Microsoft Access database, and they wanted all of it in a new CRM they could reach from anywhere. On paper that is a few exports and a few imports. In practice, the hard part had nothing to do with screens or features. It was making sure every deal still belonged to the right person once it arrived.</p>
-<p>If your business runs on an Access database and you are thinking about moving it to a web app, this is what I would want you to know first, whether you do the work yourself or hire someone.</p>
-<h2>How businesses end up here</h2>
+<p>If your business runs on an Access database and you are thinking about moving it to a web app, this guide covers what I would want you to know first, whether you do the work yourself or hire someone. The code samples are short and runnable, and every table and schema in them is an example, not the agency's data.</p>
+<h2 id="when-to-migrate">How businesses end up here</h2>
 <p>Most Access databases start small. Someone builds a few tables and forms, it works, and the business grows around it. Ten years later it holds the contacts, the deals, the history and a lot of knowledge nobody wrote down anywhere else.</p>
-<p>Then something forces the question. People need to work from home. The one person who understood the database leaves. The file gets slow or corrupts once too often. Microsoft retired Access web apps in 2018, so "put the Access file online" is not really an option. For this agency the reason was simple: they wanted the data hosted in the cloud instead of in a file on one machine.</p>
+<p>Then something forces the question. People need to work from home. The one person who understood the database leaves. The file gets slow or corrupts once too often. Microsoft stopped new Access web apps in SharePoint Online in 2017 and <a href="https://support.microsoft.com/en-us/access/access-services-in-sharepoint-roadmap" rel="noopener" target="_blank">shut down the remaining ones by April 2018</a>, so "put the Access file online" is not really an option. For this agency the reason was simple: they wanted the data hosted in the cloud instead of in a file on one machine.</p>
+<p>Microsoft's <a href="https://support.microsoft.com/en-us/access/access-specifications" rel="noopener" target="_blank">Access specifications</a> put the hard limits at 2 GB per database file, minus system objects, and 255 concurrent users. Those are ceilings, not comfortable working levels.</p>
 <p>None of this means Access was a mistake. It carried the business this far. The trouble starts when you try to leave.</p>
-<h2>Your options, roughly from smallest to largest</h2>
-<ul>
-<li><strong>Keep the Access forms, move the tables.</strong> Access can link to tables in SQL Server or Azure SQL. People keep the screens they know while the data moves to a proper database server. It is a sensible first step, but everyone still needs Access installed and a connection to that server.</li>
-<li><strong>An off-the-shelf product.</strong> If what you built is really a CRM, an inventory list or a booking system, an existing product may fit. You still have to migrate the data, and everything below still applies.</li>
-<li><strong>A custom web app.</strong> Right when the database encodes how your business actually works and no product matches it. This is what the agency chose.</li>
-</ul>
-<p>Whichever you pick, the data has to move, and that is where projects go wrong.</p>
-<h2>The part everyone underestimates: relationships</h2>
+<h2 id="options">Your four options</h2>
+<div class="table-wrap" role="region" aria-labelledby="options-caption" tabindex="0">
+<table>
+<caption id="options-caption">Options for an Access database, from least to most change</caption>
+<thead><tr><th scope="col">Option</th><th scope="col">What changes</th><th scope="col">Good fit when</th><th scope="col">Watch out for</th></tr></thead>
+<tbody>
+<tr><th scope="row">Keep Access</th><td>Nothing moves. Split the tables from the forms, back up properly, tidy what is there.</td><td>A few people in one office use it, it works, and nobody needs it remotely.</td><td>The 2 GB and 255-user limits, and a file that depends on one shared drive.</td></tr>
+<tr><th scope="row">Move only the data to SQL Server</th><td>Tables move to SQL Server or Azure SQL. Access <a href="https://support.microsoft.com/en-us/office/import-or-link-to-data-in-an-sql-server-database-a5a3b4eb-57b9-45a0-b732-77bc6089b84e" rel="noopener" target="_blank">links to them</a>, so the forms and reports stay.</td><td>The screens are fine, but the data needs a real server, backups and more room.</td><td>Everyone still needs Access installed and a connection to the server. Some queries need rewriting to run well.</td></tr>
+<tr><th scope="row">Power Apps and Dataverse</th><td>Access can <a href="https://support.microsoft.com/en-us/access/get-started-migrate-access-data-to-dataverse" rel="noopener" target="_blank">export tables to Dataverse</a> and link to them. New screens are built in Power Apps.</td><td>The organization already uses Microsoft 365 and wants a low-code tool it can maintain.</td><td>It needs a Power Apps plan. Dataverse uses its own GUID keys and lists a 10 GB limit for a relational database.</td></tr>
+<tr><th scope="row">Custom web app</th><td>Screens, rules and reports are rebuilt in a web app with its own database.</td><td>The database encodes how the business works, people need it from a browser, or it must connect to other systems.</td><td>The most work. Every form, report and piece of VBA logic has to be understood and rebuilt.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Whichever you pick, the data has to move, and that is where projects go wrong. Microsoft's free <a href="https://learn.microsoft.com/en-us/sql/ssma/access/migrating-access-databases-to-sql-server-azure-sql-db-accesstosql" rel="noopener" target="_blank">SQL Server Migration Assistant for Access</a> handles the second option well. It moves tables and can relink Access to them. It does not decide what your data means.</p>
+<h2 id="steps">The steps, from inventory to retiring the old file</h2>
+<ol>
+<li><strong>Back up and freeze a copy.</strong> Copy the file while nobody has it open and keep that copy untouched. Microsoft's <a href="https://learn.microsoft.com/en-us/sql/ssma/access/preparing-access-databases-for-migration-accesstosql" rel="noopener" target="_blank">SSMA preparation guide</a> also says to back up before migrating.</li>
+<li><strong>Take an inventory.</strong> List the tables with their row counts, the relationships, linked tables, saved queries, forms, reports, macros and VBA modules, and who uses which. Access's Database Documenter, under Database Tools, prints much of this for you.</li>
+<li><strong>Decide what moves.</strong> Active records, history, archives. Decide which forms become which screens and which reports people actually still use.</li>
+<li><strong>Design the new schema and the ID mapping.</strong> Decide how each old record will be linked to its new ID before writing any import.</li>
+<li><strong>Write the migration as a script.</strong> It should run from start to finish on a fresh copy, so you can repeat it until the result is right.</li>
+<li><strong>Clean the data.</strong> Fix what rules can fix safely, and send everything else to a list for a person to review.</li>
+<li><strong>Do a trial run on a copy and check it.</strong> Compare row counts, totals and relationships with Access.</li>
+<li><strong>Review with the person who knows the data.</strong> They settle the matches the rules could not.</li>
+<li><strong>Plan the cutover and the rollback.</strong> Pick a date, a freeze on edits in Access, and the conditions for going back.</li>
+<li><strong>Cut over, then run in parallel for a short time.</strong> The old file stays available read-only as a reference.</li>
+<li><strong>Retire the old file.</strong> Archive it somewhere safe, remove it from shared drives and shortcuts, and record where it went.</li>
+</ol>
+<h2 id="access-parts">What happens to each part of an Access database</h2>
+<h3>AutoNumber IDs and new IDs</h3>
+<p>Most Access tables use an AutoNumber primary key. By default it is a Long Integer that increases by 1, but it can also be set to random values (<a href="https://support.microsoft.com/en-us/access/introduction-to-data-types-and-field-properties" rel="noopener" target="_blank">Microsoft's data types reference</a>). Expect gaps: deleted records and cancelled entries use up numbers.</p>
+<p>You can try to keep the old numbers in the new database, or let it generate new IDs and keep a mapping. I prefer the mapping: the new system owns its keys, and you store the old ID in a column for tracing. Moving to Dataverse makes the choice for you. Dataverse uses a GUID as its primary key and keeps the AutoNumber as an ordinary whole-number column. If people quote a number in daily work, like a customer or invoice number, keep it as its own business field rather than as the key.</p>
+<h3>Linked tables</h3>
+<p>Many Access files already link to other Access files, Excel workbooks, SharePoint lists or a SQL Server. The Linked Table Manager lists them. Each link is another data source to migrate or connect, and it is easy to miss until the new system is missing data.</p>
+<h3>Saved queries</h3>
+<p>Queries often hold business rules: what counts as an active client, how a total is calculated. Each one becomes a database view, a SQL query or application code. Access-only functions such as <code>Nz</code> and <code>DLookup</code> don't exist in SQL Server, so read each query rather than copying it.</p>
+<h3>Forms</h3>
+<p>List each form and who uses it. Validation rules and default values set on forms only protect that form. In the new system they belong in the database and the server, where every screen and import has to pass them.</p>
+<h3>Reports</h3>
+<p>Ask which reports are printed or sent each month and rebuild those first. Run each old report and its replacement for the same period and compare the totals.</p>
+<h3>Macros and VBA</h3>
+<p>This is where undocumented logic hides: emails, exports, calculations, and anything that runs when the file opens, such as a macro named AutoExec. Read every module and macro and write down what each one does. If nobody knows why something is there, that is a question for the business, not a line to delete.</p>
+<h2 id="relationships">The part everyone underestimates: relationships</h2>
 <p>In Access, every contact has an ID, and every deal points at a contact through that ID. Say a deal belongs to contact 1042. That number is the only thing that says whose deal it is.</p>
 <p>A new system usually generates its own IDs. Contact 1042 in Access might become contact 87 in the new CRM. That is normal. But if you import the contacts, then import the deals separately, the deals still say 1042. In the new system, 1042 is somebody else or nobody at all.</p>
 <p>The dangerous part is that nothing looks broken. You get valid-looking contacts and valid-looking deals, and the links between them are gone or quietly wrong.</p>
 <p>So the most important piece of the migration was a mapping table: for every record in Access, which new ID did it become? With that in place, every deal can be rewritten to point at the right contact. It is dull bookkeeping, and it is most of the job.</p>
-<h2>Your data is messier than you think</h2>
+<div class="table-wrap" role="region" aria-labelledby="map-caption" tabindex="0">
+<table>
+<caption id="map-caption">Example ID mapping table (sample values)</caption>
+<thead><tr><th scope="col">source_table</th><th scope="col">legacy_id</th><th scope="col">new_id</th></tr></thead>
+<tbody>
+<tr><td>Contacts</td><td>1042</td><td>87</td></tr>
+<tr><td>Contacts</td><td>1043</td><td>88</td></tr>
+<tr><td>Deals</td><td>501</td><td>12</td></tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrap" role="region" aria-labelledby="schema-caption" tabindex="0">
+<table>
+<caption id="schema-caption">Example target schema (simplified)</caption>
+<thead><tr><th scope="col">Table</th><th scope="col">Columns</th></tr></thead>
+<tbody>
+<tr><th scope="row">contacts</th><td><code>id</code> (generated key), <code>full_name</code>, <code>email</code>, <code>phone</code></td></tr>
+<tr><th scope="row">deals</th><td><code>id</code> (generated key), <code>contact_id</code> (must point at a contact), <code>title</code>, <code>amount</code> (decimal, never floating point)</td></tr>
+<tr><th scope="row">id_map</th><td><code>source_table</code>, <code>legacy_id</code>, <code>new_id</code>, unique on <code>source_table</code> + <code>legacy_id</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>Here is the idea in code. It reads each table exported from Access to CSV, inserts contacts, records each new ID, then rewrites every deal to point at the new contact. A deal whose contact can't be found is set aside rather than guessed. It writes to SQLite so you can run it as it is. With SQL Server, swap the connection, for example to pyodbc, and read the new ID with <code>OUTPUT INSERTED.id</code> instead of <code>lastrowid</code>.</p>
+<figure class="code-example"><figcaption><span>Python</span><span>migrate.py: contacts, then deals through the ID map</span></figcaption><pre><code>import csv
+
+from cleaning import clean_phone
+
+
+def legacy_rows(path):
+    with open(path, newline="", encoding="utf-8-sig") as f:
+        yield from csv.DictReader(f)
+
+
+def migrate(db, contacts_csv, deals_csv):
+    """Copy contacts, record each new ID, then point every deal at the new contact ID.
+    Returns the IDs of deals whose contact was not found, for a person to check."""
+    unmatched = []
+    with db:  # one transaction: all or nothing
+        for row in legacy_rows(contacts_csv):
+            cur = db.execute(
+                "INSERT INTO contacts (full_name, email, phone) VALUES (?, ?, ?)",
+                (row["FullName"].strip(), row["Email"].strip() or None, clean_phone(row["Phone"])),
+            )
+            db.execute("INSERT INTO id_map VALUES ('Contacts', ?, ?)", (int(row["ContactID"]), cur.lastrowid))
+
+        for row in legacy_rows(deals_csv):
+            found = db.execute(
+                "SELECT new_id FROM id_map WHERE source_table = 'Contacts' AND legacy_id = ?",
+                (int(row["ContactID"]),),
+            ).fetchone()
+            if found is None:
+                unmatched.append(int(row["DealID"]))
+                continue
+            cur = db.execute(
+                "INSERT INTO deals (contact_id, title, amount) VALUES (?, ?, ?)",
+                (found[0], row["Title"], row["Amount"]),
+            )
+            db.execute("INSERT INTO id_map VALUES ('Deals', ?, ?)", (int(row["DealID"]), cur.lastrowid))
+    return unmatched</code></pre></figure>
+<h2 id="cleaning">Your data is messier than you think</h2>
 <p>The mapping would be easy if every contact were cleanly identifiable. They weren't. The agency's data had duplicate names, contacts with no email, phone numbers written five different ways and dates in mixed formats. No single field could tell me two records were the same person.</p>
+<p>Cleaning has one rule: fix what can be fixed safely, and flag the rest. A wrong value that looks right is worse than a blank one. These helpers follow that rule.</p>
+<h3>Names and phone numbers</h3>
+<p>Keep the name as people typed it for display, and build a separate key for comparing. Phone numbers become one format with a country code. A number with no prefix at all is left for a person, because the code can't know which country it belongs to.</p>
+<figure class="code-example"><figcaption><span>Python</span><span>cleaning.py: names and phone numbers</span></figcaption><pre><code>import re
+import unicodedata
+
+
+def name_key(name):
+    """A key for comparing names. Keep the original name for display."""
+    text = unicodedata.normalize("NFKD", name or "")
+    text = "".join(c for c in text if not unicodedata.combining(c))
+    return " ".join(text.casefold().split())
+
+
+def clean_phone(raw, country_code="212"):
+    """'+' and digits with a country code, or None when a person should check it."""
+    raw = (raw or "").strip()
+    digits = re.sub(r"\D", "", raw)
+    if raw.startswith("+"):
+        pass
+    elif digits.startswith("00"):
+        digits = digits[2:]
+    elif digits.startswith("0"):
+        digits = country_code + digits[1:]
+    else:
+        return None  # no prefix at all: don't guess the country
+    return "+" + digits if 8 &lt;= len(digits) &lt;= 15 else None
+
+
+name_key("  José   MARTÍN ")             # 'jose martin'
+clean_phone("06 12 34 56 78")            # '+212612345678'
+clean_phone("00 33 1 23 45 67 89")       # '+33123456789'
+clean_phone("612345678")                 # None: no prefix, check by hand</code></pre></figure>
+<h3>Dates</h3>
+<p>Mixed formats are the classic trap: <code>03/04/2019</code> is March or April depending on who typed it. If you know every date was entered day first, parse with that one format. If you don't, refuse to guess and send the ambiguous ones to review.</p>
+<figure class="code-example"><figcaption><span>Python</span><span>cleaning.py: dates</span></figcaption><pre><code>import re
+from datetime import date
+
+
+def parse_date(raw):
+    """Return (date, None) or (None, reason). Never guesses between day and month."""
+    raw = (raw or "").strip()
+    if not raw:
+        return None, "empty"
+    try:
+        return date.fromisoformat(raw[:10]), None
+    except ValueError:
+        pass
+    m = re.fullmatch(r"(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})(?:\s+\d{1,2}:\d{2}(?::\d{2})?)?", raw)
+    if not m:
+        return None, f"unknown format: {raw!r}"
+    a, b, year = map(int, m.groups())
+    if a &lt;= 12 and b &lt;= 12 and a != b:
+        return None, f"day and month could be swapped: {raw!r}"
+    day, month = (b, a) if b &gt; 12 else (a, b)
+    try:
+        return date(year, month, day), None
+    except ValueError:
+        return None, f"not a real date: {raw!r}"
+
+
+parse_date("14/03/2019 00:00:00")  # (date(2019, 3, 14), None)
+parse_date("03/04/2019")           # (None, "day and month could be swapped: '03/04/2019'")</code></pre></figure>
+<h3>Duplicates</h3>
 <p>I used two rules to find possible matches:</p>
 <ul>
 <li>name plus email</li>
 <li>name plus phone, when there was no email</li>
 </ul>
 <p>The key word is <em>possible</em>. Two people can share a name. A phone number can belong to an office rather than a person. A match under those rules is only a candidate.</p>
-<p>That distinction matters. Merge candidates automatically and you risk attaching a deal to the wrong contact. A wrong link is much harder to spot later than a duplicate you can see.</p>
-<h2>Let the person who knows the data decide</h2>
+<p>That distinction matters. Merge candidates automatically and you risk attaching a deal to the wrong contact. A wrong link is much harder to spot later than a duplicate you can see. So this function only groups candidates. When the review settles that two records are the same person, both old IDs point to one new ID in the mapping table.</p>
+<figure class="code-example"><figcaption><span>Python</span><span>cleaning.py: duplicate candidates, using name_key and clean_phone</span></figcaption><pre><code>from collections import defaultdict
+
+
+def duplicate_candidates(contacts):
+    """Groups of contact IDs sharing name + email, or name + phone when email is blank.
+    These are candidates for a person to review. Nothing is merged."""
+    groups = defaultdict(list)
+    for c in contacts:
+        name = name_key(c["FullName"])
+        email = (c["Email"] or "").strip().casefold()
+        if email:
+            groups[("email", name, email)].append(c["ContactID"])
+        elif phone := clean_phone(c["Phone"]):
+            groups[("phone", name, phone)].append(c["ContactID"])
+    return [ids for ids in groups.values() if len(ids) &gt; 1]</code></pre></figure>
+<h2 id="review">Let the person who knows the data decide</h2>
 <p>Where the rules couldn't settle a match, the import stopped and showed the records to the person responsible for the data, so they could decide before anything was committed.</p>
 <p>Code can narrow things down. It can't know that "J. Smith" with no email is the John Smith your team spoke to last spring. The person who works with those contacts every day usually can.</p>
 <p>This costs time. Someone on your side will spend an afternoon, maybe more, going through the records the rules couldn't settle. Budget for it. That's normal, and it means the process is doing its job.</p>
-<h2>Build the new system for the people who will use it</h2>
+<h2 id="validation">Check the result before anyone relies on it</h2>
+<p>After every trial run, compare the new database with Access. Four checks catch most problems: row counts, totals, orphaned records, and the same breakdown per record on both sides. A record set aside on purpose, like an orphaned deal in Access, should appear in your review list and nowhere else.</p>
+<figure class="code-example"><figcaption><span>SQL</span><span>Checks on the new database (standard SQL)</span></figcaption><pre><code>-- 1. Row counts. Compare with the same counts taken in Access.
+SELECT 'contacts' AS table_name, COUNT(*) AS row_count FROM contacts
+UNION ALL
+SELECT 'deals', COUNT(*) FROM deals;
+
+-- 2. Totals. The sum of every amount should match Access to the cent.
+SELECT SUM(amount) AS total_amount FROM deals;
+
+-- 3. Orphans: deals that point at no contact. Should return no rows.
+SELECT d.id, d.contact_id
+FROM deals d
+LEFT JOIN contacts c ON c.id = d.contact_id
+WHERE c.id IS NULL;
+
+-- 4. Per contact, by old ID: number of deals and their total.
+SELECT m.legacy_id, COUNT(d.id) AS deal_count, SUM(d.amount) AS deal_total
+FROM id_map m
+JOIN deals d ON d.contact_id = m.new_id
+WHERE m.source_table = 'Contacts'
+GROUP BY m.legacy_id
+ORDER BY m.legacy_id;</code></pre></figure>
+<p>Run the same breakdown in Access, in a query's SQL view, and compare the two lists line by line:</p>
+<figure class="code-example"><figcaption><span>Access SQL</span><span>The same per-contact breakdown in Access</span></figcaption><pre><code>SELECT ContactID, Count(*) AS deal_count, Sum(Amount) AS deal_total
+FROM Deals
+GROUP BY ContactID
+ORDER BY ContactID;</code></pre></figure>
+<p>Then spot-check by hand. Pick twenty records, including the strange ones, and check each one in both systems with the person who knows them.</p>
+<h2 id="cutover">Backup, trial run, cutover and rollback</h2>
+<p><strong>Backup.</strong> Keep the untouched copy from step one, plus a copy taken just before cutover. Test that a backup of the new database can actually be restored before you need it.</p>
+<p><strong>Trial runs.</strong> Run the whole migration on copies as many times as it takes for the checks above to come out clean. Each run should start from scratch, so you are testing the script and not a database you fixed by hand.</p>
+<p><strong>Cutover.</strong> Pick a quiet day. Stop edits in Access, take the final copy, run the migration, run the checks, then switch people over. Tell everyone in advance when the freeze starts.</p>
+<p><strong>Rollback.</strong> Decide beforehand what would make you go back, for example totals that don't match, and how long that option stays open. Rolling back is only simple while nobody has entered new data in the new system.</p>
+<p><strong>Parallel running.</strong> Keep Access available read-only for a few weeks, so people can look something up and compare. Don't let them enter data in both. Two live systems drift apart quickly, and then nobody knows which one is right.</p>
+<h2 id="permissions">Permissions and personal data</h2>
+<p>Access files often have no real user accounts: whoever can open the file can see everything. Older .mdb files may use workgroup security, which <a href="https://learn.microsoft.com/en-us/sql/ssma/access/preparing-access-databases-for-migration-accesstosql" rel="noopener" target="_blank">SSMA can't migrate</a>. The new system is a chance to decide who should see and change what, and to give each person their own login.</p>
+<p>A contacts database is personal data. Migrate only what the business still needs. Keep test copies and CSV exports off laptops and shared drives, and delete them when the project ends. Check which data protection law applies to you, such as the GDPR in the EU or Law 09-08 in Morocco, before copying the data to a new host.</p>
+<h2 id="cost">What drives cost and timeline</h2>
+<p>I won't put numbers on a project I haven't seen, but these are the things that move them:</p>
+<ul>
+<li>the number of tables and how tangled the relationships are</li>
+<li>data quality, and how much of it needs a person to decide</li>
+<li>how much logic sits in queries, forms, reports and VBA</li>
+<li>linked tables and other systems the database talks to</li>
+<li>users, roles and permissions in the new system</li>
+<li>how much time the person who knows the data can give to review</li>
+<li>whether you need a parallel-running period or a hard cutover date</li>
+</ul>
+<h2 id="users">Build the new system for the people who will use it</h2>
 <p>My first version of the CRM was designed around my assumptions as a developer. The people using it were not technical. Validation was too weak, so bad input got through, and some screens confused people. When a screen needs explaining, the screen is the problem.</p>
 <p>Validation matters even more after a migration. You have just spent real effort getting clean, connected data into the new system. Weak forms let the mess straight back in.</p>
-<h2>A checklist before anyone writes code</h2>
+<h2 id="checklist">A checklist before anyone writes code</h2>
 <ol>
 <li><strong>Look at a real copy of the data early.</strong> Not a description of it. Duplicates, blanks and odd formats show up within an hour of looking.</li>
 <li><strong>Decide how record identity will work.</strong> How will each old record be linked to its new ID? If nobody can answer, the migration is not ready to start.</li>
@@ -178,9 +412,20 @@
 <li><strong>Test the new system with its daily users.</strong> If they need you to explain a screen, fix the screen.</li>
 </ol>
 <p>I don't have metrics from this project and I'm not going to make any up. I'm sure the old data held problems I never saw. But these are the questions I now start every migration with.</p>
-<div class="post-note"><p>The full write-up of the matching approach is in the case study <a href="/work/crm-data-migration/">CRM rebuild: making legacy data migration reliable</a>. If you have an Access database holding your business together, see <a href="/services/legacy-software-modernization/">legacy software modernization</a> or <a href="/contact/">send me a short description of what is in it</a>. I'll tell you how I would approach the move.</p></div>
+<div class="post-note"><p>The full write-up of the matching approach is in the case study <a href="/work/crm-data-migration/">CRM rebuild: making legacy data migration reliable</a>. If you have an Access database holding your business together, see <a href="/services/legacy-software-modernization/">legacy software and Access database modernization</a> or <a href="/contact/">send me a short description of what is in it</a>. I'll tell you how I would approach the move.</p></div>
+<h2 id="sources">Microsoft documentation used in this guide</h2>
+<ul>
+<li><a href="https://support.microsoft.com/en-us/access/access-specifications" rel="noopener" target="_blank">Access specifications</a></li>
+<li><a href="https://support.microsoft.com/en-us/access/migrate-an-access-database-to-sql-server" rel="noopener" target="_blank">Migrate an Access database to SQL Server</a></li>
+<li><a href="https://learn.microsoft.com/en-us/sql/ssma/access/migrating-access-databases-to-sql-server-azure-sql-db-accesstosql" rel="noopener" target="_blank">SQL Server Migration Assistant for Access</a> and <a href="https://learn.microsoft.com/en-us/sql/ssma/access/preparing-access-databases-for-migration-accesstosql" rel="noopener" target="_blank">preparing databases for it</a></li>
+<li><a href="https://support.microsoft.com/en-us/office/import-or-link-to-data-in-an-sql-server-database-a5a3b4eb-57b9-45a0-b732-77bc6089b84e" rel="noopener" target="_blank">Import or link to data in a SQL Server database</a></li>
+<li><a href="https://support.microsoft.com/en-us/access/get-started-migrate-access-data-to-dataverse" rel="noopener" target="_blank">Get started: Migrate Access data to Dataverse</a></li>
+<li><a href="https://support.microsoft.com/en-us/access/introduction-to-data-types-and-field-properties" rel="noopener" target="_blank">Introduction to data types and field properties</a></li>
+<li><a href="https://support.microsoft.com/en-us/access/access-services-in-sharepoint-roadmap" rel="noopener" target="_blank">Access Services in SharePoint roadmap</a></li>
+</ul>
 <div class="related-links"><a href="/work/crm-data-migration/">CRM data migration case study</a><a href="/blog/rebuilding-a-crm-three-times/">I rebuilt a CRM three times</a><a href="/services/legacy-software-modernization/">Legacy software modernization</a></div>
 </div>
+
 <aside class="author-box"><strong>About the author</strong><br/>Ayman Atif is a freelance .NET and Python software engineer based in Kenitra, Morocco, developing software professionally since 2016. <a href="/about/">Learn about Ayman</a> or see <a href="/work/">selected work</a>.<p>For project work, see <a href="/services/">services</a> or <a href="/contact/">contact me about your application</a>.</p></aside>
 <footer class="post-end">
 <p>Written by Ayman Atif, a freelance .NET and Python software engineer working remotely with clients worldwide.</p>
