@@ -116,6 +116,21 @@
       "permanent": true
     },
     {
+      "source": "/fr/comptara-logiciel-factures-tva/index.html",
+      "destination": "/fr/comptara-logiciel-factures-tva/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/developpeur-dotnet-freelance-maroc/index.html",
+      "destination": "/fr/developpeur-dotnet-freelance-maroc/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/contact/index.html",
+      "destination": "/fr/contact/",
+      "permanent": true
+    },
+    {
       "source": "/contact/index.html",
       "destination": "/contact/",
       "permanent": true

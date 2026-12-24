@@ -13,6 +13,9 @@
   const toggle = demo.querySelector('.rd-toggle');
   const finalStatus = status.textContent;
   const finalAccepted = accepted.textContent;
+  // Pages in other languages set their own wording with data-text-* attributes.
+  const t = Object.assign({ reading: 'Reading the scan', checking: 'Checking the totals', waiting: 'Waiting for the accountant', accepted: '{n} of {total} fields accepted', play: 'Play', pause: 'Pause' }, Object.fromEntries(Object.entries(demo.dataset).filter(([k]) => k.startsWith('text')).map(([k, v]) => [k.slice(4).toLowerCase(), v])));
+  const acceptedText = (n) => t.accepted.replace('{n}', n).replace('{total}', rows.length);
 
   let visible = false;
   let paused = false;
@@ -49,8 +52,8 @@
     paper.querySelectorAll('.is-read').forEach((el) => el.classList.remove('is-read'));
     box.classList.remove('is-on');
     demo.classList.remove('is-done');
-    status.textContent = 'Reading the scan';
-    accepted.textContent = '0 of ' + rows.length + ' fields accepted';
+    status.textContent = t.reading;
+    accepted.textContent = acceptedText(0);
   };
 
   async function play() {
@@ -69,17 +72,17 @@
         await wait(520);
       }
       rows.forEach((r) => r.classList.remove('is-current'));
-      status.textContent = 'Checking the totals';
+      status.textContent = t.checking;
       moveBox(target('totals'));
       await wait(700);
       check.classList.add('is-filled');
       await wait(1100);
       box.classList.remove('is-on');
-      status.textContent = 'Waiting for the accountant';
+      status.textContent = t.waiting;
       await wait(600);
       for (let i = 0; i < rows.length; i++) {
         rows[i].classList.add('is-accepted');
-        accepted.textContent = i + 1 + ' of ' + rows.length + ' fields accepted';
+        accepted.textContent = acceptedText(i + 1);
         await wait(260);
       }
       demo.classList.add('is-done');
@@ -92,7 +95,7 @@
   toggle.hidden = false;
   toggle.addEventListener('click', () => {
     paused = !paused;
-    toggle.textContent = paused ? 'Play' : 'Pause';
+    toggle.textContent = paused ? t.play : t.pause;
   });
 
   new IntersectionObserver((entries) => {

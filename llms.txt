@@ -29,6 +29,14 @@ Other profiles: https://medium.com/@a95yman, https://hackernoon.com/u/a95yman, h
 
 - [Access migration checker](https://ayman-atif.vercel.app/tools/access-migration-checker/): ten questions give a rough complexity level, the main risks, a suggested approach and a printable checklist; runs in the browser
 
+## Pages in French
+
+Written replies in French use translation tools; calls are in English.
+
+- [Comptara (français)](https://ayman-atif.vercel.app/fr/comptara-logiciel-factures-tva/): the Comptara case study in French
+- [Développeur .NET freelance au Maroc](https://ayman-atif.vercel.app/fr/developpeur-dotnet-freelance-maroc/): the hire page in French
+- [Contact (français)](https://ayman-atif.vercel.app/fr/contact/): the contact page in French
+
 ## Writing
 
 - [How to migrate a Microsoft Access database to a web app](https://ayman-atif.vercel.app/blog/migrate-microsoft-access-database-to-web-app/)

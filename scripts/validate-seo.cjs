@@ -63,12 +63,12 @@ for (const [file,html] of data) {
       assert(ids.includes(decodeURIComponent(parsed.hash.slice(1))),name+': missing fragment '+ref);
     }
   }
-  assert(html.includes('aria-label="Primary navigation"'),name+': no primary navigation');
+  assert(/aria-label="(Primary navigation|Navigation principale)"/.test(html),name+': no primary navigation');
   assert([...html.matchAll(/<a\b[^>]*>/gi)].some(m => {
     const href = attr(m[0]).href;
     if (!href) return false;
     const dest = new URL(href, origin + url);
-    return dest.origin === origin && dest.pathname === '/contact/';
+    return dest.origin === origin && ['/contact/', '/fr/contact/'].includes(dest.pathname);
   }),name+': Contact unreachable');
   const visible=html.replace(/<script[\s\S]*?<\/script>/gi,'').replace(/<[^>]+>/g,' ');
   // A generic university-exam analogy in an existing interview article is not a credential.
@@ -124,7 +124,7 @@ for(const service of ['dotnet-development','python-development','legacy-software
 const sitemap=fs.readFileSync('sitemap.xml','utf8');
 const locations=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
 for(const url of locations)assert(!internalIndex(url),'Sitemap index.html URL '+url);
-assert(files.length===38 && locations.length===38,'Expected all 38 indexable pages and sitemap URLs');
+assert(files.length===41 && locations.length===41,'Expected all 41 indexable pages and sitemap URLs');
 for(const url of canonical)assert(locations.includes(url),'Sitemap missing '+url);
 for(const url of locations)assert(canonical.has(url),'Sitemap has noncanonical URL '+url);
 assert(new Set(locations).size===locations.length,'Duplicate sitemap entry');
@@ -143,6 +143,24 @@ for(const [file,html] of data) {
     (function t(x){if(!x||typeof x!=='object')return;if(x['@type']==='Person'&&x.sameAs)sameAsSets.add(JSON.stringify(x.sameAs));Object.values(x).forEach(t);})(json);
   }
 }
+// hreflang: French pages and their English equivalents must point at each other, with x-default on the English page.
+const alternates=new Map();
+for(const [file,html] of data){
+  const name=path.relative(root,file).replace(/\\/g,'/'), url=origin+(name==='index.html'?'/':'/'+name.replace(/index\.html$/,''));
+  const links=[...html.matchAll(/<link\b[^>]*>/gi)].map(m=>attr(m[0])).filter(a=>a.rel==='alternate'&&a.hreflang);
+  const lang=(html.match(/<html lang="([^"]+)"/)||[])[1];
+  if(name.startsWith('fr/'))assert(lang==='fr' && links.length===3,name+': French page needs lang="fr" and en, fr and x-default alternates');
+  if(links.length)alternates.set(url,{lang,links:Object.fromEntries(links.map(a=>[a.hreflang,a.href]))});
+}
+for(const [url,{lang,links}] of alternates){
+  assert(links[lang]===url,url+': hreflang must include the page itself');
+  assert(links['x-default']===links.en,url+': x-default must be the English page');
+  for(const [hl,href] of Object.entries(links)){const other=alternates.get(href);assert(!!other && Object.values(other.links).includes(url),url+': hreflang '+hl+' to '+href+' is not reciprocal');}
+  const html=data.get(path.join(root,url.slice(origin.length),'index.html'));
+  const other=Object.entries(links).find(([hl])=>hl!==lang&&hl!=='x-default');
+  assert(html.includes('class="lang-switch" href="'+other[1].slice(origin.length)+'"'),url+': visible language switch missing');
+}
+assert(alternates.size===6,'Expected 3 English and 3 French pages with hreflang, found '+alternates.size);
 assert(sameAsSets.size===1,'Person sameAs lists differ between pages');
 // Header links must stay visible at every width where the menu button is hidden (above 920px).
 assert(!/\.nav\s*>?\s*a:not\(\.nav-cta\)\s*\{\s*display:\s*none/.test(fs.readFileSync('assets/css/styles.css','utf8')),'styles.css hides header links while the menu button is hidden');

@@ -16,7 +16,7 @@ document.querySelectorAll('.current-year').forEach((element) => {
 function setMenu(open) {
   if (!menuToggle || !mobileMenu) return;
   menuToggle.setAttribute('aria-expanded', String(open));
-  menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  menuToggle.setAttribute('aria-label', open ? (menuToggle.dataset.closeLabel || 'Close menu') : (menuToggle.dataset.openLabel || 'Open menu'));
   mobileMenu.setAttribute('aria-hidden', String(!open));
   mobileMenu.classList.toggle('is-open', open);
   document.body.classList.toggle('menu-open', open);

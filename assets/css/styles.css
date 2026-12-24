@@ -1083,3 +1083,9 @@ button { font: inherit; }
 /* Inline links inside service summaries need to look like links. */
 .service-detail a, .services-card p a { color: #fff; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .35); text-underline-offset: 3px; }
 .service-detail a:hover, .services-card p a:hover { text-decoration-color: currentColor; }
+
+/* Language switch between English and French versions of a page */
+.lang-switch { margin-left: auto; margin-right: 20px; padding: 7px 10px; border: 1px solid rgba(255, 255, 255, .14); border-radius: 10px; color: #c7cbd0; font-size: 12px; font-weight: 600; transition: color .2s ease, border-color .2s ease; }
+.lang-switch:hover { color: #fff; border-color: rgba(255, 255, 255, .32); }
+@media (max-width: 920px) { .lang-switch { margin-right: 6px; } }
+.lang-note { font-weight: 400; }
