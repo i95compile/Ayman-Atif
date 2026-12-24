@@ -239,6 +239,11 @@
       "source": "/services/ai-app-to-production/index.html",
       "destination": "/services/ai-app-to-production/",
       "permanent": true
+    },
+    {
+      "source": "/tools/access-migration-checker/index.html",
+      "destination": "/tools/access-migration-checker/",
+      "permanent": true
     }
   ]
 }

@@ -1,0 +1,75 @@
+/* Free tools (Access migration checker). Loaded only on tool pages. */
+.checker-container { max-width: 860px; }
+.checker-section h2 { margin: 0 0 12px; font: 750 clamp(30px, 4vw, 46px)/1.06 Manrope, "Manrope Fallback", sans-serif; letter-spacing: -.045em; }
+.checker-intro, .checker-noscript { max-width: 680px; margin: 0 0 30px; color: var(--paper-muted); font-size: 16px; line-height: 1.7; }
+.checker-noscript { padding: 16px 18px; border: 1px solid var(--line-dark); border-radius: 12px; color: var(--ink); }
+.checker-section a, .checker-explainer .detail-copy > p a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+.checker-form { display: grid; gap: 14px; }
+.checker-field { margin: 0; padding: 20px 22px; border: 1px solid var(--line-dark); border-radius: 16px; background: rgba(255, 255, 255, .45); min-width: 0; }
+.checker-field.has-error { border-color: #a3271c; }
+.checker-field > label, .checker-field legend { display: block; padding: 0; color: var(--ink); font: 700 17px/1.4 Manrope, "Manrope Fallback", sans-serif; letter-spacing: -.01em; }
+.checker-field legend { float: left; width: 100%; margin-bottom: 12px; }
+.checker-field legend + * { clear: both; }
+.checker-hint { margin: 6px 0 0; color: var(--paper-muted); font-size: 14px; line-height: 1.55; }
+.checker-field input[type="number"] {
+  width: 160px; max-width: 100%; margin-top: 12px; padding: 11px 13px;
+  border: 1px solid rgba(20, 21, 23, .35); border-radius: 10px; background: #fff; color: var(--ink);
+  font: 600 17px Inter, "Inter Fallback", system-ui, sans-serif;
+}
+.checker-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+.checker-options label {
+  display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px;
+  border: 1px solid var(--line-dark); border-radius: 10px; background: #fff; color: var(--ink);
+  font-size: 15px; line-height: 1.45; cursor: pointer;
+}
+.checker-options label:has(input:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.checker-options input { width: 18px; height: 18px; margin: 1px 0 0; flex: none; accent-color: var(--ink); }
+.checker-form input:focus-visible, .checker-section button:focus-visible, .checker-section a:focus-visible,
+.checker-error-summary:focus-visible, #result-title:focus-visible { outline: 3px solid #2f6200; outline-offset: 3px; }
+.checker-error { margin: 10px 0 0; color: #a3271c; font-size: 14px; font-weight: 600; }
+.checker-error-summary { padding: 16px 20px; border: 2px solid #a3271c; border-radius: 14px; background: #fff; color: var(--ink); }
+.checker-error-summary p { margin: 0 0 8px; font-weight: 700; }
+.checker-error-summary ul { margin: 0; padding-left: 20px; }
+.checker-error-summary button { padding: 2px 0; border: 0; background: none; color: #a3271c; font: inherit; text-decoration: underline; cursor: pointer; }
+
+.checker-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 10px; }
+.checker-actions .button { border: 0; cursor: pointer; font-family: inherit; }
+.checker-reset { padding: 0; border: 0; background: none; color: var(--ink); font: 600 14px Inter, "Inter Fallback", system-ui, sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+.checker-result { margin-top: 56px; padding-top: 44px; border-top: 3px double var(--ink); }
+.checker-result h3 { margin: 34px 0 12px; font: 750 22px/1.2 Manrope, "Manrope Fallback", sans-serif; letter-spacing: -.03em; }
+.checker-result h4 { margin: 18px 0 8px; font: 700 16px/1.3 Manrope, "Manrope Fallback", sans-serif; }
+.checker-result ul, .checker-result p, .checker-result dd { color: #36383b; font-size: 16px; line-height: 1.7; }
+.checker-disclaimer { padding: 12px 16px; border-left: 3px solid var(--ink); background: rgba(255, 255, 255, .5); }
+.checker-level { display: inline-flex; align-items: baseline; gap: 14px; margin-top: 18px; padding: 16px 22px; border-radius: 14px; background: var(--ink); color: #fff; }
+.checker-level span { color: var(--accent); font: 800 11px Manrope, "Manrope Fallback", sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+.checker-level strong { font: 750 30px/1 Manrope, "Manrope Fallback", sans-serif; letter-spacing: -.03em; }
+.checker-approach { margin: 0 0 6px; color: var(--ink) !important; font: 700 20px/1.35 Manrope, "Manrope Fallback", sans-serif !important; }
+.checker-risks { margin: 0; }
+.checker-risks dt { margin-top: 14px; color: var(--ink); font-weight: 700; }
+.checker-risks dd { margin: 2px 0 0; }
+.checker-checklist { padding-left: 0; list-style: none; }
+.checker-checklist li { position: relative; padding: 6px 0 6px 32px; }
+.checker-checklist li::before { content: ""; position: absolute; top: 10px; left: 0; width: 16px; height: 16px; border: 1.5px solid var(--ink); border-radius: 4px; }
+.checker-contact { margin-top: 28px; padding: 18px 20px; border: 1px solid var(--line-dark); border-radius: 14px; }
+
+@media (max-width: 600px) {
+  .checker-field { padding: 16px; }
+  .checker-options { grid-template-columns: 1fr; }
+}
+
+.checker-print-only { display: none; }
+
+/* Print only the result: a clean checklist on white paper. */
+@media print {
+  .checker-print-only { display: block; margin: 0 0 8px; color: #000; font-size: 12px; }
+  body { background: #fff !important; color: #000 !important; }
+  .site-header, .mobile-menu, .site-footer, .page-breadcrumb, .detail-hero, .checker-intro, .checker-form,
+  .checker-explainer, .checker-no-print, .noise, .cursor-glow, .skip-link, noscript, #questions-title { display: none !important; }
+  .checker-section { padding: 0 !important; background: #fff !important; }
+  .checker-result { margin: 0; padding: 0; border: 0; }
+  .checker-level { padding: 0; background: none; color: #000; }
+  .checker-level span { color: #000; }
+  .checker-result h3, .checker-checklist-group { break-inside: avoid; }
+}

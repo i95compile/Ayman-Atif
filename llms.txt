@@ -25,6 +25,10 @@ Other profiles: https://medium.com/@a95yman, https://hackernoon.com/u/a95yman, h
 - [InvoiceFlow: PDF invoices to Excel](https://ayman-atif.vercel.app/work/invoiceflow/) (open source, Python)
 - [UK Company Data Tool](https://ayman-atif.vercel.app/work/uk-company-data-tool/) (Python, Companies House data)
 
+## Free tools
+
+- [Access migration checker](https://ayman-atif.vercel.app/tools/access-migration-checker/): ten questions give a rough complexity level, the main risks, a suggested approach and a printable checklist; runs in the browser
+
 ## Writing
 
 - [How to migrate a Microsoft Access database to a web app](https://ayman-atif.vercel.app/blog/migrate-microsoft-access-database-to-web-app/)
