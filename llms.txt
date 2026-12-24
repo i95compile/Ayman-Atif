@@ -28,6 +28,7 @@ Other profiles: https://medium.com/@a95yman, https://hackernoon.com/u/a95yman, h
 ## Free tools
 
 - [Access migration checker](https://ayman-atif.vercel.app/tools/access-migration-checker/): ten questions give a rough complexity level, the main risks, a suggested approach and a printable checklist; runs in the browser
+- [PDF invoice to Excel converter](https://ayman-atif.vercel.app/tools/pdf-invoice-to-excel/): the browser version of InvoiceFlow; reads PDF invoices on the device, shows the fields for review and exports an Invoices and LineItems workbook; one invoice layout, no scans
 
 ## Pages in French
 

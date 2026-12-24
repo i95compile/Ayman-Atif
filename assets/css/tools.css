@@ -1,4 +1,4 @@
-/* Free tools (Access migration checker). Loaded only on tool pages. */
+/* Free tools (Access migration checker, PDF invoice to Excel). Loaded only on tool pages. */
 .checker-container { max-width: 860px; }
 .checker-section h2 { margin: 0 0 12px; font: 750 clamp(30px, 4vw, 46px)/1.06 Manrope, "Manrope Fallback", sans-serif; letter-spacing: -.045em; }
 .checker-intro, .checker-noscript { max-width: 680px; margin: 0 0 30px; color: var(--paper-muted); font-size: 16px; line-height: 1.7; }
@@ -58,6 +58,48 @@
   .checker-field { padding: 16px; }
   .checker-options { grid-template-columns: 1fr; }
 }
+
+/* PDF invoice to Excel */
+.tool-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tool-limit { margin: 0 0 28px; padding: 18px 20px; border-left: 3px solid var(--ink); border-radius: 0 12px 12px 0; background: rgba(255, 255, 255, .55); }
+.tool-limit p { margin: 0; color: #36383b; font-size: 16px; line-height: 1.7; }
+.tool-limit p + p { margin-top: 10px; }
+.tool-panel { padding: 24px; border: 1px dashed rgba(20, 21, 23, .4); border-radius: 16px; background: rgba(255, 255, 255, .45); }
+.tool-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+.tool-file { cursor: pointer; }
+.tool-file-input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tool-file-input:focus-visible + .checker-reset, .tool-pick:has(.tool-file-input:focus-visible) .tool-file { outline: 3px solid #2f6200; outline-offset: 3px; }
+.tool-file-input:disabled ~ *, .tool-pick:has(.tool-file-input:disabled) .tool-file { opacity: .55; cursor: progress; }
+.tool-status { min-height: 1.6em; margin: 14px 0 0; color: var(--ink); font-weight: 600; }
+.tool-status:empty { display: none; }
+.tool-results { margin-top: 48px; }
+.tool-results > h2 { margin-bottom: 8px; }
+.tool-results > h2:focus-visible, .inv-file:focus-visible { outline: 3px solid #2f6200; outline-offset: 3px; }
+.inv-card { margin: 0 0 16px; padding: 22px; border: 1px solid var(--line-dark); border-radius: 16px; background: #fff; }
+.inv-file { margin: 0 0 6px; color: var(--ink); font: 700 18px/1.35 Manrope, "Manrope Fallback", sans-serif; overflow-wrap: anywhere; }
+.inv-summary, .inv-problem { margin: 0 0 16px; color: #36383b; font-size: 15px; line-height: 1.6; }
+.inv-summary.is-warning, .inv-problem { color: #8a1f15; font-weight: 600; }
+.inv-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px 14px; }
+.inv-field { display: grid; gap: 5px; align-content: start; }
+.inv-field label { color: var(--ink); font-size: 13px; font-weight: 700; }
+.inv-card input[type="text"] { width: 100%; min-width: 0; padding: 9px 11px; border: 1px solid rgba(20, 21, 23, .35); border-radius: 9px; background: #fff; color: var(--ink); font: 500 15px Inter, "Inter Fallback", system-ui, sans-serif; }
+.inv-card input[aria-invalid="true"] { border: 2px solid #a3271c; }
+.inv-field.is-missing input { border-style: dashed; background: #fbfaf7; }
+.inv-note { color: #5f5d58; font-size: 12px; }
+.inv-table-wrap { margin-top: 18px; overflow-x: auto; }
+.inv-items { width: 100%; min-width: 560px; border-collapse: collapse; }
+.inv-items caption { margin-bottom: 6px; color: var(--ink); font-size: 13px; font-weight: 700; text-align: left; }
+.inv-items th { padding: 6px 6px 6px 0; color: #5f5d58; font-size: 12px; font-weight: 700; text-align: left; }
+.inv-items td { padding: 3px 6px 3px 0; }
+.inv-items td:first-child { width: 46%; }
+.inv-items .inv-num { text-align: right; font-variant-numeric: tabular-nums; }
+.inv-card-actions { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 14px; }
+.inv-link { padding: 4px 0; border: 0; background: none; color: var(--ink); font: 600 14px Inter, "Inter Fallback", system-ui, sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.inv-card input:focus-visible, .inv-link:focus-visible, .inv-raw summary:focus-visible, .inv-raw pre:focus-visible { outline: 3px solid #2f6200; outline-offset: 2px; }
+.inv-raw { margin-top: 12px; }
+.inv-raw summary { color: #5f5d58; font-size: 14px; cursor: pointer; }
+.inv-raw pre { max-height: 260px; margin: 10px 0 0; padding: 12px; overflow: auto; border-radius: 10px; background: #f3f1ec; color: #26282b; font-size: 12px; line-height: 1.5; white-space: pre-wrap; }
+@media (max-width: 600px) { .tool-panel, .inv-card { padding: 16px; } }
 
 .checker-print-only { display: none; }
 

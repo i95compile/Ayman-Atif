@@ -256,6 +256,11 @@
       "permanent": true
     },
     {
+      "source": "/tools/pdf-invoice-to-excel/index.html",
+      "destination": "/tools/pdf-invoice-to-excel/",
+      "permanent": true
+    },
+    {
       "source": "/tools/access-migration-checker/index.html",
       "destination": "/tools/access-migration-checker/",
       "permanent": true
