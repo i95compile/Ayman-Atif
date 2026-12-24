@@ -1,0 +1,4 @@
+# Keep binary and vendored files byte-for-byte: no line-ending conversion.
+*.pdf binary
+*.xlsx binary
+assets/vendor/** -text
