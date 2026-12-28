@@ -7,8 +7,6 @@
 <meta content="AI agents write code fast and sometimes change a failing test instead of the bug. How I test AI-generated code with Playwright and xUnit, and what to check in every diff." name="description"/>
 <meta content="Ayman Atif" name="author"/>
 <meta content="index, follow, max-image-preview:large, max-snippet:-1" name="robots"/>
-<meta content="dark light" name="color-scheme"/>
-<meta content="#0b0d10" name="theme-color"/>
 <link href="https://ayman-atif.vercel.app/blog/testing-ai-generated-code/" rel="canonical"/>
 <meta content="article" property="og:type"/>
 <meta content="en_US" property="og:locale"/>
@@ -32,11 +30,12 @@
 <meta content="https://ayman-atif.vercel.app/assets/img/ayman-atif.jpg" name="twitter:image"/>
 <meta name="twitter:image:alt" content="Ayman Atif, software developer">
 <link href="../../assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
-<link as="font" crossorigin="" href="/assets/fonts/newsreader-latin-var-core.woff2" rel="preload" type="font/woff2"/>
-<link href="../../assets/css/styles.css" rel="stylesheet"/>
-<link href="../../assets/css/blog.css" rel="stylesheet"/>
-<link rel="stylesheet" href="../../assets/css/seo-pages.css">
+
+
+
 <link rel="alternate" type="application/rss+xml" title="Ayman Atif blog" href="https://ayman-atif.vercel.app/feed.xml">
+<meta name="theme-color" content="#d9ccff"><link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-display-latin.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin-var-core.woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/redesign.css?v=20261228-3"><link rel="stylesheet" href="/assets/css/pages.css?v=20261228-3"><link rel="stylesheet" href="/assets/css/articles.css?v=20261228-3">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "BlogPosting",
@@ -109,28 +108,19 @@
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
-<body>
+<body class="t-lilac">
 <a class="skip-link" href="/blog/testing-ai-generated-code/#main-content">Skip to main content</a>
-<div aria-hidden="true" class="noise"></div>
-<div aria-hidden="true" class="cursor-glow"></div>
-<header class="site-header"><a aria-label="Ayman Atif, home" class="brand" href="/"><span aria-hidden="true" class="brand-mark">AA</span><span class="brand-copy">Ayman Atif</span></a><nav aria-label="Primary navigation" class="nav"><a href="/">Home</a><a href="/services/">Services</a><a href="/work/">Work</a><a href="/about/">About</a><a aria-current="page" href="/blog/">Blog</a><a class="nav-cta" href="/contact/">Contact</a></nav><button aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu" class="menu-toggle" type="button"><span></span><span></span></button></header>
-<nav aria-hidden="true" aria-label="Mobile navigation" class="mobile-menu" id="mobile-menu"><a href="/">Home</a><a href="/services/">Services</a><a href="/work/">Work</a><a href="/about/">About</a><a aria-current="page" href="/blog/">Blog</a><a href="/contact/">Contact</a></nav>
+<header class="tone"><div class="wrap top"><a class="brand" href="/">Ayman Atif</a><nav aria-label="Primary navigation"><a href="/work/">Work</a><a href="/services/">Services</a><a href="/about/">About</a><a aria-current="page" href="/blog/">Blog</a><a href="/contact/">Contact</a></nav></div></header>
 <main class="blog-article" id="main-content">
-<div class="post-layout">
-<article class="post">
-<nav aria-label="Breadcrumb" class="post-breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li><span aria-current="page">Testing AI-generated code</span></li></ol></nav>
-<header class="post-header">
-<p class="post-kicker">Building with AI · Testing</p>
-<h1 class="post-title">How to Test AI-Generated Code, Including the Test Your AI Rewrote</h1>
-<p class="post-meta">
+<article><div class="tone post-head"><div class="container"><nav aria-label="Breadcrumb" class="post-breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li><span aria-current="page">Testing AI-generated code</span></li></ol></nav><h1 class="post-title">How to Test AI-Generated Code, Including the Test Your AI Rewrote</h1>
+<p class="post-meta"><span>Building with AI · Testing</span>
 <span>Ayman Atif</span>
 <span aria-hidden="true" class="dot"></span>
 <time datetime="2026-12-16">16 December 2026</time>
 <span aria-hidden="true" class="dot"></span>
 <span>4 min read</span>
-</p>
-</header>
-<p class="post-lede">AI can write a feature faster than you can describe it. The question that matters is who checks that it works.</p>
+</p><p class="post-lede">AI can write a feature faster than you can describe it. The question that matters is who checks that it works.</p></div></div>
+<div class="container post-layout"><div class="post">
 <div class="post-body">
 <p>Ask a coding agent for a small web app and you get components, routes and a cheerful summary saying everything is ready. You open it. The layout is clean and the buttons are there.</p>
 <p>Then the real questions start. Does navigation work on every route? Does the form submit, and does it reject bad input? Is there a broken page nobody clicked? You can't answer those by reading the code, and you certainly can't answer them by reading the agent's summary.</p>
@@ -174,9 +164,9 @@ test('homepage loads', async ({ page }) => {
 <aside class="author-box"><strong>About the author</strong><br/>Ayman Atif is a freelance .NET and Python software engineer based in Kenitra, Morocco, developing software professionally since 2016. <a href="/about/">Learn about Ayman</a> or see <a href="/work/">selected work</a>.<p>For project work, see <a href="/services/">services</a> or <a href="/contact/">contact me about your application</a>.</p></aside>
 <footer class="post-end">
 <p>Written by Ayman Atif, a freelance .NET and Python software engineer working remotely with clients worldwide.</p>
-<a class="button button-primary" href="/contact/">Start a conversation <span aria-hidden="true">↗</span></a>
+<a class="button button-primary" href="/contact/">Start a conversation</a>
 </footer>
-</article>
+</div>
 <aside aria-label="About the author" class="author-sidebar">
 <img alt="Ayman Atif" decoding="async" height="88" loading="lazy" src="/assets/img/ayman-atif-avatar-176.webp" width="88"/>
 <p class="author-label">Written by</p>
@@ -185,9 +175,13 @@ test('homepage loads', async ({ page }) => {
 <p>I write to share practical engineering lessons and what I have learned from development work in production.</p>
 <p class="author-links"><a href="/about/">About me</a><a href="/contact/">Get in touch</a></p>
 </aside>
-</div>
+</div></article>
 </main>
-<footer class="site-footer"><div class="container site-footer-inner"><div class="site-footer-brand"><strong>Ayman Atif</strong><p>Freelance .NET developer in Morocco, specializing in Access migrations and invoice software.</p></div><nav aria-label="Footer navigation" class="site-footer-nav"><a href="/services/">Services</a><a href="/work/">Work</a><a href="/experience/">Experience</a><a href="/skills/">Skills</a><a href="/about/">About</a><a href="/certifications/">Certifications</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a><a href="/hire-dotnet-developer/">Hire a .NET developer</a><a href="https://www.linkedin.com/in/a95yman/" rel="me noreferrer" target="_blank">LinkedIn</a></nav><div class="site-footer-bottom"><span>Kenitra, Morocco · Working remotely</span><span>© <span class="current-year">2026</span> Ayman Atif</span></div></div></footer>
-<script defer="" src="../../assets/js/script.js"></script>
+<footer class="site-footer"><div class="wrap"><div class="foot">
+<div><strong>Ayman Atif</strong>Freelance .NET developer in Morocco, specializing in Access migrations and invoice software.<br>Kenitra, Morocco. Working remotely.</div>
+<nav aria-label="Footer navigation"><strong>Site</strong><a href="/work/">Work</a><a href="/services/">Services</a><a href="/hire-dotnet-developer/">Hire a .NET developer</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a></nav>
+<nav aria-label="About Ayman"><strong>About</strong><a href="/about/">My story</a><a href="/experience/">Experience</a><a href="/skills/">Skills</a><a href="/certifications/">Certifications</a><a href="/tools/access-migration-checker/">Access migration checker</a></nav>
+<nav aria-label="Profile links"><strong>Elsewhere</strong><a href="https://www.linkedin.com/in/a95yman/" rel="me noreferrer" target="_blank">LinkedIn</a><a href="https://github.com/i95compile" rel="me noreferrer" target="_blank">GitHub</a><a href="https://contra.com/ayman_atif" rel="me noreferrer" target="_blank">Contra</a><a href="https://medium.com/@a95yman" rel="me noreferrer" target="_blank">Medium</a><a href="https://hackernoon.com/u/a95yman" rel="me noreferrer" target="_blank">HackerNoon</a><a href="https://dev.to/a95yman" rel="me noreferrer" target="_blank">DEV</a><a href="https://yaman95.gumroad.com/" rel="noreferrer" target="_blank">Gumroad</a></nav>
+</div><p class="legal">© 2026 Ayman Atif</p></div></footer>
 </body>
 </html>

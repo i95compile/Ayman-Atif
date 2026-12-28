@@ -6,8 +6,6 @@
 <meta content="Why I rebuilt an Excel-like web app around a JSON document model for formulas, version history, undo and redo after the first relational design failed." name="description"/>
 <meta content="Ayman Atif" name="author"/>
 <meta content="index, follow, max-image-preview:large, max-snippet:-1" name="robots"/>
-<meta content="dark light" name="color-scheme"/>
-<meta content="#0b0d10" name="theme-color"/>
 <link href="https://ayman-atif.vercel.app/blog/how-i-rebuilt-an-excel-like-web-app-after-the-first-architecture-failed/" rel="canonical"/>
 <meta content="article" property="og:type"/>
 <meta content="en_US" property="og:locale"/>
@@ -29,9 +27,10 @@
 <meta content="https://ayman-atif.vercel.app/assets/img/ayman-atif.jpg" name="twitter:image"/>
 <title>Why I Rebuilt an Excel-Like Web App’s Architecture | Ayman Atif</title>
 <link href="../../assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
-<link as="font" crossorigin="" href="/assets/fonts/newsreader-latin-var-core.woff2" rel="preload" type="font/woff2"/>
-<link href="../../assets/css/styles.css" rel="stylesheet"/>
-<link href="../../assets/css/blog.css" rel="stylesheet"/>
+
+
+<meta name="theme-color" content="#74dfb0"><link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-display-latin.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin-var-core.woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/redesign.css?v=20261228-3"><link rel="stylesheet" href="/assets/css/pages.css?v=20261228-3"><link rel="stylesheet" href="/assets/css/articles.css?v=20261228-3">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "BlogPosting",
@@ -53,7 +52,7 @@
 }</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ayman-atif.vercel.app/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://ayman-atif.vercel.app/blog/"},{"@type":"ListItem","position":3,"name":"How I Rebuilt an Excel-Like Web App","item":"https://ayman-atif.vercel.app/blog/how-i-rebuilt-an-excel-like-web-app-after-the-first-architecture-failed/"}]}</script>
 <meta content="Ayman Atif, .NET and Python software developer" name="twitter:image:alt"/>
-<link href="../../assets/css/seo-pages.css" rel="stylesheet"/>
+
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
@@ -62,16 +61,12 @@
 <meta property="og:image:width" content="896"><meta property="og:image:height" content="1195">
 <link rel="alternate" type="application/rss+xml" title="Ayman Atif blog" href="https://ayman-atif.vercel.app/feed.xml">
 </head>
-<body>
+<body class="t-mint">
 <a class="skip-link" href="/blog/how-i-rebuilt-an-excel-like-web-app-after-the-first-architecture-failed/#main-content">Skip to main content</a>
-<div aria-hidden="true" class="noise"></div><div aria-hidden="true" class="cursor-glow"></div>
-<header class="site-header"><a aria-label="Ayman Atif, home" class="brand" href="/"><span aria-hidden="true" class="brand-mark">AA</span><span class="brand-copy">Ayman Atif</span></a><nav aria-label="Primary navigation" class="nav"><a href="/">Home</a><a href="/services/">Services</a><a href="/work/">Work</a><a href="/about/">About</a><a aria-current="page" href="/blog/">Blog</a><a class="nav-cta" href="/contact/">Contact</a></nav><button aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu" class="menu-toggle" type="button"><span></span><span></span></button></header>
-<nav aria-hidden="true" aria-label="Mobile navigation" class="mobile-menu" id="mobile-menu"><a href="/">Home</a><a href="/services/">Services</a><a href="/work/">Work</a><a href="/about/">About</a><a aria-current="page" href="/blog/">Blog</a><a href="/contact/">Contact</a></nav>
+<header class="tone"><div class="wrap top"><a class="brand" href="/">Ayman Atif</a><nav aria-label="Primary navigation"><a href="/work/">Work</a><a href="/services/">Services</a><a href="/about/">About</a><a aria-current="page" href="/blog/">Blog</a><a href="/contact/">Contact</a></nav></div></header>
 <main class="blog-article" id="main-content">
-<div class="post-layout"><article class="post case-study-post">
-<nav aria-label="Breadcrumb" class="post-breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li><span aria-current="page">How I Rebuilt an Excel-Like Web App</span></li></ol></nav>
-<header class="post-header"><p class="section-index light-index">ARCHITECTURE CASE STUDY</p><h1 class="post-title">How I Rebuilt an Excel-Like Web App After the First Architecture Failed</h1><p class="post-meta"><span>Ayman Atif</span><span aria-hidden="true" class="dot"></span><time datetime="2026-10-02">2 October 2026</time><span aria-hidden="true" class="dot"></span><span>8 min read</span></p></header>
-<p class="post-lede">The first version modelled a spreadsheet as relational data. It looked sensible on paper, then version history, formulas, and undo made every change harder to reason about. The rebuild started by treating a sheet as the document it actually was.</p>
+<article><div class="tone post-head"><div class="container"><nav aria-label="Breadcrumb" class="post-breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li><span aria-current="page">How I Rebuilt an Excel-Like Web App</span></li></ol></nav><h1 class="post-title">How I Rebuilt an Excel-Like Web App After the First Architecture Failed</h1><p class="post-meta"><span>Ayman Atif</span><span aria-hidden="true" class="dot"></span><time datetime="2026-10-02">2 October 2026</time><span aria-hidden="true" class="dot"></span><span>8 min read</span></p><p class="post-lede">The first version modelled a spreadsheet as relational data. It looked sensible on paper, then version history, formulas, and undo made every change harder to reason about. The rebuild started by treating a sheet as the document it actually was.</p></div></div>
+<div class="container post-layout"><div class="post">
 <div class="post-body">
 <aside class="case-summary" aria-label="Case study summary"><span>THE DECISION</span><p>Stop modelling individual spreadsheet parts as disconnected records. Store the working sheet as one JSON document, version it as a whole, and make state changes explicit.</p><ul><li><strong>Problem:</strong> relational state did not match spreadsheet behaviour</li><li><strong>Change:</strong> a JSON document became the source of truth</li><li><strong>Result:</strong> simpler reconstruction, versioning, and undo/redo</li></ul></aside>
 <h2>The first architecture: correct tables, wrong shape</h2>
@@ -116,8 +111,9 @@
 <li>If a spreadsheet has outgrown its workbook, see how I approach <a href="/services/business-software-development/">business software development</a></li>
 </ul>
 </div>
-<aside class="portfolio-cta"><p class="section-index">AYMAN ATIF · BUSINESS SOFTWARE &amp; AUTOMATION SPECIALIST</p><h2>Systems that make business work easier to run</h2><p>I build custom business applications, spreadsheet replacement systems, APIs, workflow automation, and reporting tools. If a critical process has outgrown a workbook or a first implementation, I can help map the next version.</p><div><a class="button button-primary" href="/contact/">Discuss a project <span aria-hidden="true">↗</span></a><a class="button button-ghost" href="/work/">View selected work</a></div></aside>
-</article><aside aria-label="About the author" class="author-sidebar">
+<aside class="portfolio-cta"><p class="section-index">AYMAN ATIF · BUSINESS SOFTWARE &amp; AUTOMATION SPECIALIST</p><h2>Systems that make business work easier to run</h2><p>I build custom business applications, spreadsheet replacement systems, APIs, workflow automation, and reporting tools. If a critical process has outgrown a workbook or a first implementation, I can help map the next version.</p><div><a class="button button-primary" href="/contact/">Discuss a project</a><a class="button button-ghost" href="/work/">View selected work</a></div></aside>
+</div>
+<aside aria-label="About the author" class="author-sidebar">
 <img alt="Ayman Atif" decoding="async" height="88" loading="lazy" src="/assets/img/ayman-atif-avatar-176.webp" width="88"/>
 <p class="author-label">Written by</p>
 <h2>Ayman Atif</h2>
@@ -125,8 +121,13 @@
 <p>I write to share practical engineering lessons and what I have learned from development work in production.</p>
 <p class="author-links"><a href="/about/">About me</a><a href="/contact/">Get in touch</a></p>
 </aside>
-</div>
+</div></article>
 </main>
-<footer class="site-footer"><div class="container site-footer-inner"><div class="site-footer-brand"><strong>Ayman Atif</strong><p>Freelance .NET developer in Morocco, specializing in Access migrations and invoice software.</p></div><nav aria-label="Footer navigation" class="site-footer-nav"><a href="/services/">Services</a><a href="/work/">Work</a><a href="/experience/">Experience</a><a href="/skills/">Skills</a><a href="/about/">About</a><a href="/certifications/">Certifications</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a><a href="/hire-dotnet-developer/">Hire a .NET developer</a><a href="https://www.linkedin.com/in/a95yman/" rel="me noreferrer" target="_blank">LinkedIn</a></nav><div class="site-footer-bottom"><span>Kenitra, Morocco · Working remotely</span><span>© <span class="current-year">2026</span> Ayman Atif</span></div></div></footer>
-<script defer="" src="../../assets/js/script.js"></script>
-</body></html>
+<footer class="site-footer"><div class="wrap"><div class="foot">
+<div><strong>Ayman Atif</strong>Freelance .NET developer in Morocco, specializing in Access migrations and invoice software.<br>Kenitra, Morocco. Working remotely.</div>
+<nav aria-label="Footer navigation"><strong>Site</strong><a href="/work/">Work</a><a href="/services/">Services</a><a href="/hire-dotnet-developer/">Hire a .NET developer</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a></nav>
+<nav aria-label="About Ayman"><strong>About</strong><a href="/about/">My story</a><a href="/experience/">Experience</a><a href="/skills/">Skills</a><a href="/certifications/">Certifications</a><a href="/tools/access-migration-checker/">Access migration checker</a></nav>
+<nav aria-label="Profile links"><strong>Elsewhere</strong><a href="https://www.linkedin.com/in/a95yman/" rel="me noreferrer" target="_blank">LinkedIn</a><a href="https://github.com/i95compile" rel="me noreferrer" target="_blank">GitHub</a><a href="https://contra.com/ayman_atif" rel="me noreferrer" target="_blank">Contra</a><a href="https://medium.com/@a95yman" rel="me noreferrer" target="_blank">Medium</a><a href="https://hackernoon.com/u/a95yman" rel="me noreferrer" target="_blank">HackerNoon</a><a href="https://dev.to/a95yman" rel="me noreferrer" target="_blank">DEV</a><a href="https://yaman95.gumroad.com/" rel="noreferrer" target="_blank">Gumroad</a></nav>
+</div><p class="legal">© 2026 Ayman Atif</p></div></footer>
+</body>
+</html>

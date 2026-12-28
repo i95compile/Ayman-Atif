@@ -7,8 +7,6 @@
 <meta content="Practical software engineering lessons from real projects: .NET, building with AI coding agents, legacy data migration, architecture and automation." name="description"/>
 <meta content="Ayman Atif" name="author"/>
 <meta content="index, follow, max-image-preview:large, max-snippet:-1" name="robots"/>
-<meta content="dark light" name="color-scheme"/>
-<meta content="#0b0d10" name="theme-color"/>
 <link href="https://ayman-atif.vercel.app/blog/" rel="canonical"/>
 <meta content="website" property="og:type"/>
 <meta content="en_US" property="og:locale"/>
@@ -23,10 +21,11 @@
 <meta content="https://ayman-atif.vercel.app/assets/img/ayman-atif.jpg" name="twitter:image"/>
 <title>Software Engineering Blog: .NET &amp; Building With AI | Ayman Atif</title>
 <link href="../assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
-<link as="font" crossorigin="" href="/assets/fonts/newsreader-latin-var-core.woff2" rel="preload" type="font/woff2"/>
-<link href="../assets/css/styles.css" rel="stylesheet"/>
-<link href="../assets/css/blog-index.css" rel="stylesheet"/>
+
+
 <link rel="alternate" type="application/rss+xml" title="Ayman Atif | Software Engineering Blog" href="https://ayman-atif.vercel.app/feed.xml"/>
+<meta name="theme-color" content="#d9ccff"><link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-display-latin.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin-var-core.woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/redesign.css?v=20261228-3"><link rel="stylesheet" href="/assets/css/pages.css?v=20261228-3"><link rel="stylesheet" href="/assets/css/articles.css?v=20261228-3">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "Blog",
@@ -188,7 +187,7 @@
   ]
 }</script>
 <meta name="twitter:image:alt" content="Ayman Atif, software developer">
-<link rel="stylesheet" href="../assets/css/seo-pages.css">
+
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
@@ -196,19 +195,14 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="896"><meta property="og:image:height" content="1195">
 </head>
-<body>
+<body class="t-lilac">
 <a class="skip-link" href="/blog/#main-content">Skip to main content</a>
-<div aria-hidden="true" class="noise"></div>
-<div aria-hidden="true" class="cursor-glow"></div>
-<header class="site-header"><a aria-label="Ayman Atif, home" class="brand" href="/"><span aria-hidden="true" class="brand-mark">AA</span><span class="brand-copy">Ayman Atif</span></a><nav aria-label="Primary navigation" class="nav"><a href="/">Home</a><a href="/services/">Services</a><a href="/work/">Work</a><a href="/about/">About</a><a aria-current="page" href="/blog/">Blog</a><a class="nav-cta" href="/contact/">Contact</a></nav><button aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu" class="menu-toggle" type="button"><span></span><span></span></button></header>
-<nav aria-hidden="true" aria-label="Mobile navigation" class="mobile-menu" id="mobile-menu"><a href="/">Home</a><a href="/services/">Services</a><a href="/work/">Work</a><a href="/about/">About</a><a aria-current="page" href="/blog/">Blog</a><a href="/contact/">Contact</a></nav>
+<header class="tone"><div class="wrap top"><a class="brand" href="/">Ayman Atif</a><nav aria-label="Primary navigation"><a href="/work/">Work</a><a href="/services/">Services</a><a href="/about/">About</a><a aria-current="page" href="/blog/">Blog</a><a href="/contact/">Contact</a></nav></div></header>
 <main class="blog-index" data-blog-index id="main-content">
-<nav aria-label="Breadcrumb" class="page-breadcrumb shell"><ol><li><a href="/">Home</a></li><li><span aria-current="page">Blog</span></li></ol></nav>
-<header class="masthead shell">
-<p class="masthead-kicker"><span><b>The Journal</b> · Ayman Atif</span><span>Software engineering, field notes</span></p>
+<div class="tone"><nav aria-label="Breadcrumb" class="page-breadcrumb container"><ol><li><a href="/">Home</a></li><li><span aria-current="page">Blog</span></li></ol></nav><header class="masthead shell">
 <h1 id="blog-title">Practical lessons from <em>building software</em></h1>
 <p>I write about the decisions that become important after the demo works: architecture, .NET, databases, performance, AI-assisted development, Android, and the mistakes that taught me something useful.</p>
-</header>
+</header></div>
 <div class="shell">
 <div aria-label="Filter articles by category" class="filter-bar" role="group">
 <span class="filter-label">Browse</span>
@@ -225,7 +219,7 @@
 <h2>How to Migrate a Microsoft Access Database to a Web App Without Losing Your Data</h2>
 <p>When to move off Access and the four main options, then the steps from inventory to retiring the old file: ID mapping, data cleaning with runnable code, validation, cutover and rollback.</p>
 <span class="card-meta"><time datetime="2026-10-19">19 October 2026</time> · Updated 24 December 2026 · 16 min read</span>
-<span class="card-read">Read the guide →</span>
+<span class="card-read">Read the guide</span>
 </a>
 <ul aria-label="Articles" class="post-grid">
 <li data-category="ai"><a class="article-card" href="/blog/testing-ai-generated-code/">
@@ -233,42 +227,36 @@
 <h2>How to Test AI-Generated Code, Including the Test Your AI Rewrote</h2>
 <p>Looking finished and working are different things. How I test code an AI wrote, and the questions that catch an agent rewriting a test so it goes green.</p>
 <span class="card-meta"><time datetime="2026-12-16">16 December 2026</time> · 4 min read</span>
-<span class="card-read">Read article →</span>
 </a></li>
 <li data-category="ai"><a class="article-card" href="/blog/vibe-coded-prototype-to-production/">
 <span class="card-tag">Building with AI · Guide</span>
 <h2>Your Vibe-Coded Prototype Works. Here's What It Needs Before Real Users Arrive.</h2>
 <p>An AI agent gave you a login, a dashboard and a checkout in an afternoon. Here are the gaps it left, and the six-step loop I use to close them before real customers arrive.</p>
 <span class="card-meta"><time datetime="2026-11-24">24 November 2026</time> · 5 min read</span>
-<span class="card-read">Read article →</span>
 </a></li>
 <li data-category="ai"><a class="article-card" href="/blog/build-business-app-with-ai-without-developer/">
 <span class="card-tag">Building with AI · For founders</span>
 <h2>Can You Build a Business App With AI and No Developer?</h2>
 <p>AI writes the code for about the price of a streaming subscription. You still have to run the process. What a non-developer can safely build alone, and where to get help.</p>
 <span class="card-meta"><time datetime="2026-11-14">14 November 2026</time> · 4 min read</span>
-<span class="card-read">Read article →</span>
 </a></li>
 <li data-category="building-software"><a class="article-card" href="/blog/rebuilding-a-crm-three-times/">
 <span class="card-tag">Building Software · Case study</span>
 <h2>I Rebuilt a CRM Three Times. Here's What I Learned.</h2>
 <p>Designing for a developer instead of the users, and a Microsoft Access migration that needed record matching, ID mapping and a human review step to keep contacts and deals connected.</p>
 <span class="card-meta"><time datetime="2026-10-16">16 October 2026</time> · 6 min read</span>
-<span class="card-read">Read article →</span>
 </a></li>
 <li data-category="building-software"><a class="article-card" href="/blog/first-ai-powered-news-to-video-system/">
 <span class="card-tag">Building Software · Case study</span>
 <h2>How I Built My First AI-Powered News-to-Video System as a Junior Developer</h2>
 <p>A small startup, an automated news-to-video product, and a lot of unfamiliar ground: FFmpeg, Python, and an MVP that only planned for one user. What the rebuild taught me about research and architecture.</p>
 <span class="card-meta"><time datetime="2026-10-15">15 October 2026</time> · 8 min read</span>
-<span class="card-read">Read article →</span>
 </a></li>
 <li data-category="case-study"><a class="article-card" href="/blog/how-i-rebuilt-an-excel-like-web-app-after-the-first-architecture-failed/">
 <span class="card-tag">Architecture · Case study</span>
 <h2>How I Rebuilt an Excel-Like Web App After the First Architecture Failed</h2>
 <p>A relational model looked right for an Excel-like web app until formulas, version history, and undo exposed a mismatch. The rebuild used JSON documents to make spreadsheet state easier to preserve and reason about.</p>
 <span class="card-meta"><time datetime="2026-10-02">2 October 2026</time> · 8 min read</span>
-<span class="card-read">Read case study →</span>
 </a></li>
 </ul>
 <p class="empty-state" hidden>No articles in this category yet.</p>
@@ -282,49 +270,47 @@
 <h2>The One Interview Trick That Got Me Hired as a Senior .NET Developer</h2>
 <p>Interviewers rarely care whether you know what something is. They assume you do. What they test is whether you have lived with its consequences in production. Here is the answer format that changed every interview I walked into.</p>
 <span class="card-meta"><time datetime="2026-09-06">6 September 2026</time> · 7 min read</span>
-<span class="card-read">Read article →</span>
 </a></li>
 <li data-category="career"><a class="article-card" href="/blog/why-you-keep-failing-senior-developer-interviews/">
 <span class="card-tag">Career · Interviews</span>
 <h2>Why You Keep Failing Senior Developer Interviews (Even With the Experience)</h2>
 <p>The rejection says “strong candidate, not quite the right fit.” You have shipped production systems for years. Seven specific, fixable reasons strong engineers give weak interview signal in the room.</p>
 <span class="card-meta"><time datetime="2026-09-06">6 September 2026</time> · 6 min read</span>
-<span class="card-read">Read article →</span>
 </a></li>
 <li data-category="career"><a class="article-card" href="/blog/async-await-request-stalls-thread-pool-blocking/">
 <span class="card-tag">.NET · async/await</span>
 <h2>async/await in .NET Interviews: Request Stalls and Thread Pool Blocking</h2>
 <p>The async question is not about I/O versus CPU. It is about what blocking a thread pool thread costs you under load: a hard continuation stall, or a slow latency collapse with healthy CPU and memory. The trade-off answer that sounds senior.</p>
 <span class="card-meta"><time datetime="2026-09-06">6 September 2026</time> · 7 min read</span>
-<span class="card-read">Read article →</span>
 </a></li>
 <li data-category="career"><a class="article-card" href="/blog/ef-core-tracking-n-plus-1-interview-questions/">
 <span class="card-tag">.NET · EF Core</span>
 <h2>EF Core Interview Questions: Tracking, the N+1 Problem, and IQueryable Traps</h2>
 <p>EF Core questions are database questions in disguise. Tracking overhead, N+1 that nobody wrote on purpose, and IQueryable that silently pulls a table into memory, with the production symptom and the rule for each.</p>
 <span class="card-meta"><time datetime="2026-09-06">6 September 2026</time> · 7 min read</span>
-<span class="card-read">Read article →</span>
 </a></li>
 <li data-category="career"><a class="article-card" href="/blog/aspnet-core-middleware-order-di-lifetimes/">
 <span class="card-tag">.NET · ASP.NET Core</span>
 <h2>ASP.NET Core Interviews: Middleware Order and DI Service Lifetimes</h2>
 <p>Two questions where a small, invisible mistake produces a confusing production bug: a CORS failure that is not about CORS, a threading exception that is not about your code. The “has been burned” answer for each.</p>
 <span class="card-meta"><time datetime="2026-09-06">6 September 2026</time> · 6 min read</span>
-<span class="card-read">Read article →</span>
 </a></li>
 <li data-category="career"><a class="article-card" href="/blog/caching-garbage-collection-system-design-interview-answers/">
 <span class="card-tag">.NET · System design</span>
 <h2>Caching, Garbage Collection, and System Design: Three .NET Interview Answers</h2>
 <p>Three topics where the textbook answer is easy and the senior answer is a different thing entirely: cache invalidation, GC generations and the Large Object Heap, and driving requirements before the diagram.</p>
 <span class="card-meta"><time datetime="2026-09-06">6 September 2026</time> · 7 min read</span>
-<span class="card-read">Read article →</span>
 </a></li>
 </ul>
 </section>
 </div>
 </main>
-<footer class="site-footer"><div class="container site-footer-inner"><div class="site-footer-brand"><strong>Ayman Atif</strong><p>Freelance .NET developer in Morocco, specializing in Access migrations and invoice software.</p></div><nav aria-label="Footer navigation" class="site-footer-nav"><a href="/services/">Services</a><a href="/work/">Work</a><a href="/experience/">Experience</a><a href="/skills/">Skills</a><a href="/about/">About</a><a href="/certifications/">Certifications</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a><a href="/hire-dotnet-developer/">Hire a .NET developer</a><a href="https://www.linkedin.com/in/a95yman/" rel="me noreferrer" target="_blank">LinkedIn</a></nav><div class="site-footer-bottom"><span>Kenitra, Morocco · Working remotely</span><span>© <span class="current-year">2026</span> Ayman Atif</span></div></div></footer>
-<script defer="" src="../assets/js/script.js"></script>
+<footer class="site-footer"><div class="wrap"><div class="foot">
+<div><strong>Ayman Atif</strong>Freelance .NET developer in Morocco, specializing in Access migrations and invoice software.<br>Kenitra, Morocco. Working remotely.</div>
+<nav aria-label="Footer navigation"><strong>Site</strong><a href="/work/">Work</a><a href="/services/">Services</a><a href="/hire-dotnet-developer/">Hire a .NET developer</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a></nav>
+<nav aria-label="About Ayman"><strong>About</strong><a href="/about/">My story</a><a href="/experience/">Experience</a><a href="/skills/">Skills</a><a href="/certifications/">Certifications</a><a href="/tools/access-migration-checker/">Access migration checker</a></nav>
+<nav aria-label="Profile links"><strong>Elsewhere</strong><a href="https://www.linkedin.com/in/a95yman/" rel="me noreferrer" target="_blank">LinkedIn</a><a href="https://github.com/i95compile" rel="me noreferrer" target="_blank">GitHub</a><a href="https://contra.com/ayman_atif" rel="me noreferrer" target="_blank">Contra</a><a href="https://medium.com/@a95yman" rel="me noreferrer" target="_blank">Medium</a><a href="https://hackernoon.com/u/a95yman" rel="me noreferrer" target="_blank">HackerNoon</a><a href="https://dev.to/a95yman" rel="me noreferrer" target="_blank">DEV</a><a href="https://yaman95.gumroad.com/" rel="noreferrer" target="_blank">Gumroad</a></nav>
+</div><p class="legal">© 2026 Ayman Atif</p></div></footer>
 <script defer="" src="../assets/js/blog-index.js"></script>
 </body>
 </html>

@@ -8,7 +8,7 @@
   // 1. Homepage hero: loose values fly out of a pile and land as rows of a table.
   const hero = (cv) => {
     const g = cv.getContext('2d');
-  const HEADS = ['Invoice', 'Client', 'Amount', 'Date'], PAINT = ['#FFFFFF', '#F6B914', '#FF6F4E', '#8FC5FF'];
+  const HEADS = ['Invoice', 'Client', 'Amount', 'Date'], PAINT = ['#FFFFFF', '#F6B914', '#74DFB0', '#8FC5FF'];
   const NAMES = ['Nelson LLC', 'Zavala LLC', 'Bentley', 'Gibson Inc', 'Holden PLC', 'Ward-Carr', 'Brock', 'Vega Inc'];
   const SUMS = ['1787.37', '6983.07', '4340.95', '3236.46', '6005.80', '3112.59', '2501.84', '892.22'];
   const DAYS = ['11/06', '01/08', '16/04', '29/07', '29/11', '11/07', '25/12', '10/06'];
