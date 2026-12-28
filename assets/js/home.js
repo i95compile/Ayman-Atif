@@ -1,11 +1,13 @@
-// Homepage motion. The page is complete without it: every table and result is already in the HTML.
+// Demos on the homepage and some inner pages. Each one runs only where its markup exists, and the
+// pages are complete without it: every table and result is already in the HTML.
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const $ = (id) => document.getElementById(id);
   const seen = (el, cb) => new IntersectionObserver((e) => cb(e[e.length - 1].isIntersecting), { rootMargin: '80px' }).observe(el);
 
-  // 1. Hero: loose values fly out of a pile and land as rows of a table.
-  const cv = $('sorter'), g = cv.getContext('2d');
+  // 1. Homepage hero: loose values fly out of a pile and land as rows of a table.
+  const hero = (cv) => {
+    const g = cv.getContext('2d');
   const HEADS = ['Invoice', 'Client', 'Amount', 'Date'], PAINT = ['#FFFFFF', '#F6B914', '#FF6F4E', '#8FC5FF'];
   const NAMES = ['Nelson LLC', 'Zavala LLC', 'Bentley', 'Gibson Inc', 'Holden PLC', 'Ward-Carr', 'Brock', 'Vega Inc'];
   const SUMS = ['1787.37', '6983.07', '4340.95', '3236.46', '6005.80', '3112.59', '2501.84', '892.22'];
@@ -61,33 +63,43 @@
   size(); run();
   new ResizeObserver(() => { size(); paint(clock); }).observe(cv);
   seen(cv, (v) => { inView = v; run(); });
+  reduce.addEventListener('change', run);
   if (document.fonts) document.fonts.load('600 15px Inter').then(() => paint(clock));
-
-  // 2. Comptara replay and the InvoiceFlow row marker share one clock.
-  const box = $('replay'), btn = $('replay-toggle'), status = $('replay-status');
-  const marks = [...box.querySelectorAll('[data-m]')], tags = [...box.querySelectorAll('.tag')];
-  const rows = [...document.querySelectorAll('#invoices .inv:not(.h)')], done = status.textContent;
-  let step = 6, row = 0, playing = !reduce.matches, boxSeen = false, rowsSeen = false;
-  const draw = () => {
-    marks.forEach((m) => { const i = +m.dataset.m; m.classList.toggle('on', i === step); m.classList.toggle('ok', i < step); });
-    tags.forEach((t, i) => { t.className = 'tag' + (i < step ? '' : i === step ? ' on' : ' wait'); t.textContent = i < step ? 'Accepted' : i === step ? 'Checking' : 'Waiting'; });
-    status.textContent = step > 5 ? done : `${step} of 6 fields accepted. Nothing is counted yet.`;
   };
-  const label = () => { btn.textContent = playing ? 'Pause' : 'Play'; };
-  btn.hidden = false; label(); draw();
-  btn.addEventListener('click', () => { playing = !playing; label(); });
-  seen(box, (v) => { boxSeen = v; }); if (rows.length) seen(rows[0].parentNode, (v) => { rowsSeen = v; });
-  setInterval(() => {
-    if (document.hidden) return;
-    if (playing && boxSeen) { step = (step + 1) % 10; draw(); }
-    if (rowsSeen && !reduce.matches) { row = (row + 1) % (rows.length * 2); rows.forEach((r, i) => r.classList.toggle('on', i === row >> 1)); }
-  }, 850);
-  if (rows[0]) rows[0].classList.add('on');
-  reduce.addEventListener('change', () => { playing = !reduce.matches; if (reduce.matches) { step = 6; draw(); } label(); run(); });
+  if ($('sorter')) hero($('sorter'));
 
-  // 3. Postcode tabs.
+  // 2. Comptara replay.
+  const replay = (box) => {
+    const btn = $('replay-toggle'), status = $('replay-status'), done = status.textContent;
+    const marks = [...box.querySelectorAll('[data-m]')], tags = [...box.querySelectorAll('.tag')];
+    let step = 6, playing = !reduce.matches, visible = false;
+    const draw = () => {
+      marks.forEach((m) => { const i = +m.dataset.m; m.classList.toggle('on', i === step); m.classList.toggle('ok', i < step); });
+      tags.forEach((t, i) => { t.className = 'tag' + (i < step ? '' : i === step ? ' on' : ' wait'); t.textContent = i < step ? 'Accepted' : i === step ? 'Checking' : 'Waiting'; });
+      status.textContent = step > 5 ? done : `${step} of 6 fields accepted. Nothing is counted yet.`;
+    };
+    const label = () => { btn.textContent = playing ? 'Pause' : 'Play'; };
+    btn.hidden = false; label(); draw(); seen(box, (v) => { visible = v; });
+    btn.addEventListener('click', () => { playing = !playing; label(); });
+    reduce.addEventListener('change', () => { playing = !reduce.matches; if (reduce.matches) { step = 6; draw(); } label(); });
+    setInterval(() => { if (playing && visible && !document.hidden) { step = (step + 1) % 10; draw(); } }, 850);
+  };
+  if ($('replay')) replay($('replay'));
+
+  // 3. InvoiceFlow row marker.
+  const marker = (sheet) => {
+    const rows = [...sheet.querySelectorAll('.inv:not(.h)')];
+    let row = 0, visible = false;
+    const draw = () => rows.forEach((r, i) => r.classList.toggle('on', i === row));
+    draw(); seen(sheet, (v) => { visible = v; });
+    setInterval(() => { if (visible && !document.hidden && !reduce.matches) { row = (row + 1) % rows.length; draw(); } }, 1700);
+  };
+  if ($('invoices')) marker($('invoices'));
+
+  // 4. Postcode tabs.
   const AREAS = { M: ['M1 1AA', 'M4 2BB', 'M8 3DD', 'M14 4EE', 'M20 5FF'], B: ['B1 1AA', 'B5 2BB', 'B9 3DD', 'B15 4EE', 'B23 5FF'], E: ['E1 1AA', 'E2 2BB', 'E3 3DD', 'E8 4EE', 'E14 5FF'], LS: ['LS1 1AA', 'LS4 2BB', 'LS7 3DD', 'LS11 4EE', 'LS15 5FF'] };
   const TRADES = [['BUILDERS', 'Domestic buildings'], ['ROOFING', 'Roofing'], ['JOINERY', 'Joinery'], ['ELECTRICAL', 'Electrical'], ['PLASTERING', 'Plastering'], ['PLUMBING', 'Plumbing'], ['PAINTING', 'Painting']];
+  if (!$('areas')) return;
   const tabs = [...$('areas').children], cells = [...$('companies').children];
   tabs.forEach((tab, k) => tab.addEventListener('click', () => {
     tabs.forEach((t) => t.setAttribute('aria-pressed', String(t === tab)));

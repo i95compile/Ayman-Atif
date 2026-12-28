@@ -7,8 +7,6 @@
 <meta content="InvoiceFlow is an open-source Python toolkit that converts batches of PDF invoices into structured, multi-sheet Excel workbooks, with an OCR-ready parser layer." name="description"/>
 <meta content="Ayman Atif" name="author"/>
 <meta content="index, follow, max-image-preview:large, max-snippet:-1" name="robots"/>
-<meta content="dark light" name="color-scheme"/>
-<meta content="#0b0d10" name="theme-color"/>
 <link href="https://ayman-atif.vercel.app/invoiceflow/" rel="canonical"/>
 <meta content="website" property="og:type"/>
 <meta content="en_US" property="og:locale"/>
@@ -23,9 +21,10 @@
 <meta content="https://ayman-atif.vercel.app/assets/img/ayman-atif.jpg" name="twitter:image"/>
 <title>InvoiceFlow: Convert PDF Invoices to Excel (Open Source, Python)</title>
 <link href="../assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
-<link as="font" crossorigin="" href="/assets/fonts/manrope-latin-var-core.woff2" rel="preload" type="font/woff2"/><link as="font" crossorigin="" href="/assets/fonts/inter-latin-var-core.woff2" rel="preload" type="font/woff2"/>
-<link href="../assets/css/styles.css" rel="stylesheet"/>
-<link href="../assets/css/blog.css" rel="stylesheet"/>
+
+
+<meta name="theme-color" content="#ff6f4e"><link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-display-latin.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin-var-core.woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/redesign.css?v=20261228-2"><link rel="stylesheet" href="/assets/css/home.css?v=20261228-2"><link rel="stylesheet" href="/assets/css/pages.css?v=20261228-2">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -107,7 +106,7 @@
   ]
 }</script>
 <meta name="twitter:image:alt" content="Ayman Atif, software developer">
-<link rel="stylesheet" href="../assets/css/seo-pages.css">
+
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
@@ -115,15 +114,12 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="896"><meta property="og:image:height" content="1195">
 </head>
-<body>
+<body class="t-coral">
 <a class="skip-link" href="/invoiceflow/#main-content">Skip to main content</a>
-<div aria-hidden="true" class="noise"></div>
-<div aria-hidden="true" class="cursor-glow"></div>
-<header class="site-header"><a aria-label="Ayman Atif, home" class="brand" href="/"><span aria-hidden="true" class="brand-mark">AA</span><span class="brand-copy">Ayman Atif</span></a><nav aria-label="Primary navigation" class="nav"><a href="/">Home</a><a href="/services/">Services</a><a href="/work/">Work</a><a href="/about/">About</a><a href="/blog/">Blog</a><a class="nav-cta" href="/contact/">Contact</a></nav><button aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu" class="menu-toggle" type="button"><span></span><span></span></button></header>
-<nav aria-hidden="true" aria-label="Mobile navigation" class="mobile-menu" id="mobile-menu"><a href="/">Home</a><a href="/services/">Services</a><a href="/work/">Work</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a></nav>
-<main class="section-dark blog-page" id="main-content">
+<header class="tone"><div class="wrap top"><a class="brand" href="/">Ayman Atif</a><nav aria-label="Primary navigation"><a aria-current="page" href="/work/">Work</a><a href="/services/">Services</a><a href="/about/">About</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a></nav></div></header>
+<main class="blog-page" id="main-content">
 <article class="post">
-<nav aria-label="Breadcrumb" class="post-breadcrumb"><ol><li><a href="/">Home</a></li><li><span aria-current="page">InvoiceFlow</span></li></ol></nav>
+<div class="tone post-head"><div class="container demo-grid"><div><nav aria-label="Breadcrumb" class="post-breadcrumb"><ol><li><a href="/">Home</a></li><li><span aria-current="page">InvoiceFlow</span></li></ol></nav>
 <header class="post-header">
 <h1 class="post-title">InvoiceFlow: convert PDF invoices to Excel, at batch scale</h1>
 <p class="post-meta">
@@ -134,10 +130,17 @@
 <span>Python 3.10+</span>
 </p>
 </header>
-<p class="post-lede">InvoiceFlow takes a folder of PDF invoices and produces a clean, structured, multi-sheet Excel workbook (invoice headers on one sheet, line items on another) using parallel extraction and a parser layer built to swap in OCR later.</p>
+<p class="post-lede">InvoiceFlow takes a folder of PDF invoices and produces a clean, structured, multi-sheet Excel workbook (invoice headers on one sheet, line items on another) using parallel extraction and a parser layer built to swap in OCR later.</p></div><div><div class="sheet" id="invoices">
+<div class="row inv h"><span>invoice</span><span>bill_to</span><span>subtotal</span></div>
+<div class="row inv"><span>INV-000001</span><span>Garcia, Wright</span><span>892.22</span></div>
+<div class="row inv"><span>INV-000002</span><span>Nelson LLC</span><span>1787.37</span></div>
+<div class="row inv"><span>INV-000003</span><span>Bentley-Arnold</span><span>4340.95</span></div>
+<div class="row inv"><span>INV-000004</span><span>Zavala LLC</span><span>6983.07</span></div>
+<div class="row inv"><span>INV-000005</span><span>Underwood LLC</span><span>3112.59</span></div>
+</div><p class="small" style="margin-top:12px">Sample data.</p></div></div></div>
 <div class="post-body">
 <p style="margin-bottom:34px;">
-<a class="button button-primary" href="https://github.com/i95compile/PDF2Excel-Invoices" rel="noreferrer" target="_blank">View the source on GitHub <span aria-hidden="true">↗</span></a>
+<a class="button button-primary" href="https://github.com/i95compile/PDF2Excel-Invoices" rel="noreferrer" target="_blank">View the source on GitHub</a>
 </p>
 <h2>The problem it solves</h2>
 <p>Finance and operations teams routinely receive invoices as PDFs and need them as rows in a spreadsheet, for reconciliation, reporting, or import into another system. Doing that by hand is slow and error-prone. Most quick scripts handle one invoice layout and fall apart on the second. InvoiceFlow is built the other way around: a batch pipeline, with extraction isolated behind a strategy interface so new formats and methods slot in without rewriting the core.</p>
@@ -197,11 +200,16 @@ pip install -r requirements.txt</code></pre>
 </div>
 <footer class="post-end">
 <p>Built and maintained by Ayman Atif, a freelance .NET and Python software engineer working remotely with clients worldwide.</p>
-<a class="button button-primary" href="https://github.com/i95compile/PDF2Excel-Invoices" rel="noreferrer" target="_blank">Open on GitHub <span aria-hidden="true">↗</span></a>
+<a class="button button-primary" href="https://github.com/i95compile/PDF2Excel-Invoices" rel="noreferrer" target="_blank">Open on GitHub</a>
 </footer>
 </article>
 </main>
-<footer class="site-footer"><div class="container site-footer-inner"><div class="site-footer-brand"><strong>Ayman Atif</strong><p>Freelance .NET developer in Morocco, specializing in Access migrations and invoice software.</p></div><nav aria-label="Footer navigation" class="site-footer-nav"><a href="/services/">Services</a><a href="/work/">Work</a><a href="/experience/">Experience</a><a href="/skills/">Skills</a><a href="/about/">About</a><a href="/certifications/">Certifications</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a><a href="/hire-dotnet-developer/">Hire a .NET developer</a><a href="https://www.linkedin.com/in/a95yman/" rel="me noreferrer" target="_blank">LinkedIn</a></nav><div class="site-footer-bottom"><span>Kenitra, Morocco · Working remotely</span><span>© <span class="current-year">2026</span> Ayman Atif</span></div></div></footer>
-<script defer="" src="../assets/js/script.js"></script>
+<footer class="site-footer"><div class="wrap"><div class="foot">
+<div><strong>Ayman Atif</strong>Freelance .NET developer in Morocco, specializing in Access migrations and invoice software.<br>Kenitra, Morocco. Working remotely.</div>
+<nav aria-label="Footer navigation"><strong>Site</strong><a href="/work/">Work</a><a href="/services/">Services</a><a href="/hire-dotnet-developer/">Hire a .NET developer</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a></nav>
+<nav aria-label="About Ayman"><strong>About</strong><a href="/about/">My story</a><a href="/experience/">Experience</a><a href="/skills/">Skills</a><a href="/certifications/">Certifications</a><a href="/tools/access-migration-checker/">Access migration checker</a></nav>
+<nav aria-label="Profile links"><strong>Elsewhere</strong><a href="https://www.linkedin.com/in/a95yman/" rel="me noreferrer" target="_blank">LinkedIn</a><a href="https://github.com/i95compile" rel="me noreferrer" target="_blank">GitHub</a><a href="https://contra.com/ayman_atif" rel="me noreferrer" target="_blank">Contra</a><a href="https://medium.com/@a95yman" rel="me noreferrer" target="_blank">Medium</a><a href="https://hackernoon.com/u/a95yman" rel="me noreferrer" target="_blank">HackerNoon</a><a href="https://dev.to/a95yman" rel="me noreferrer" target="_blank">DEV</a><a href="https://yaman95.gumroad.com/" rel="noreferrer" target="_blank">Gumroad</a></nav>
+</div><p class="legal">© 2026 Ayman Atif</p></div></footer>
+<script defer src="/assets/js/home.js?v=20261228-2"></script>
 </body>
 </html>
